@@ -45,7 +45,6 @@ def get_youtube_client():
         token_uri=YOUTUBE_TOKEN_URI,
         client_id=client_id,
         client_secret=client_secret,
-        scopes=YOUTUBE_SCOPES,
     )
     creds.refresh(Request())
     return build("youtube", "v3", credentials=creds)

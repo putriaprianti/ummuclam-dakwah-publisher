@@ -95,6 +95,14 @@ def main():
             if not args.episode and not is_due(slot.get("publish_at_ny", ""), now_ny):
                 continue
 
+            if not args.dry_run:
+                if plat == "youtube_shorts" and not all(os.getenv(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+                    print(f" -> Skipping {slug} [{plat}]: YT secrets not configured yet.")
+                    continue
+                if plat in ("instagram_reels", "instagram_post") and not all(os.getenv(k) for k in ("IG_USER_ID", "IG_ACCESS_TOKEN")):
+                    print(f" -> Skipping {slug} [{plat}]: IG secrets not configured yet.")
+                    continue
+
             print(f" -> Publishing {slug} [{plat}] (scheduled: {slot.get('publish_at_ny')})")
 
             def _do_upload(p=plat, m=meta, vu=video_url, tu=thumb_url, pu=post_url):

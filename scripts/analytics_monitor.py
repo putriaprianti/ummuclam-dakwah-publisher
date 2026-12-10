@@ -43,17 +43,12 @@ def _get_yt_clients():
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build
 
-    scopes = [
-        "https://www.googleapis.com/auth/youtube.readonly",
-        "https://www.googleapis.com/auth/yt-analytics.readonly",
-    ]
     creds = Credentials(
         token=None,
         refresh_token=os.environ["YT_REFRESH_TOKEN"],
         token_uri="https://oauth2.googleapis.com/token",
         client_id=os.environ["YT_CLIENT_ID"],
         client_secret=os.environ["YT_CLIENT_SECRET"],
-        scopes=scopes,
     )
     creds.refresh(Request())
     yt_data = build("youtube", "v3", credentials=creds)
