@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""
+YouTube & Instagram Account Performance Monitor, Retention Drop-Off Diagnostician,
+Content Expansion Strategist & Growth Tracker for @ummuclam.
+
+What it monitors:
+  1. YouTube Data API v3 + YouTube Analytics API:
+     - Views, Likes, Comments, Watch Time, Average View Duration (s),
+       Average View Percentage (%), Subscribers Gained, Video Duration.
+  2. Instagram Graph API Insights (Reels & Feed Posts):
+     - Plays/Views, Reach, Avg Watch Time, Likes, Comments, Saves, Shares.
+  3. Automated Diagnostics:
+     - Identifies Top-Performing videos & visual styles (LumReels / 3D / 2.5D).
+     - Diagnoses WHY viewers don't watch longer (hook drop-off, pacing,
+       duration mismatch, weak CTA/save ratio, low shareability).
+     - Generates concrete Content Expansion Ideas from the top-performing video
+       (Part 2 sequel, opposite angle, practical 3-step checklist, visual style double-down).
+       Optionally enriches ideas with Gemini API if GEMINI_API_KEY secret is provided.
+  4. Longitudinal Growth Tracking:
+     - Saves snapshots into analytics/performance_history.json & writes
+       analytics/latest_growth_report.md, then sends a crisp Indonesian summary to Telegram.
+"""
+import argparse
+import json
+import os
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from notify_telegram import send_telegram_message
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEDULE_PATH = ROOT / "episodes_schedule.json"
+ANALYTICS_DIR = ROOT / "analytics"
+HISTORY_PATH = ANALYTICS_DIR / "performance_history.json"
+REPORT_MD_PATH = ANALYTICS_DIR / "latest_growth_report.md"
+NY_TZ = ZoneInfo("America/New_York")
+GRAPH_API_BASE = "https://graph.facebook.com/v21.0"
+
+
+def _get_yt_clients():
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+
+    scopes = [
+        "https://www.googleapis.com/auth/youtube.readonly",
+        "https://www.googleapis.com/auth/yt-analytics.readonly",
+    ]
+    creds = Credentials(
+        token=None,
+        refresh_token=os.environ["YT_REFRESH_TOKEN"],
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["YT_CLIENT_ID"],
+        client_secret=os.environ["YT_CLIENT_SECRET"],
+        scopes=scopes,
+    )
+    creds.refresh(Request())
+    yt_data = build("youtube", "v3", credentials=creds)
+    yt_analytics = build("youtubeAnalytics", "v2", credentials=creds)
+    return yt_data, yt_analytics
+
+
+def fetch_youtube_metrics(schedule: dict) -> list[dict]:
+    if not all(os.getenv(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        print("[Analytics] Skipping live YouTube fetch: YT credentials not set.")
+        return []
+
+    yt_data, yt_analytics = _get_yt_clients()
+    video_map = {}
+    for ep in schedule.get("episodes", []):
+        res = ep.get("slots", {}).get("youtube_shorts", {}).get("publish_result", {})
+        vid = res.get("video_id")
+        if vid:
+            video_map[vid] = ep
+
+    if not video_map:
+        print("[Analytics] No published YouTube video IDs in episodes_schedule.json yet.")
+        return []
+
+    ids = list(video_map.keys())
+    resp = yt_data.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute()
+
+    end_date = datetime.now(NY_TZ).strftime("%Y-%m-%d")
+    start_date = (datetime.now(NY_TZ) - timedelta(days=90)).strftime("%Y-%m-%d")
+
+    records = []
+    for item in resp.get("items", []):
+        vid = item["id"]
+        ep = video_map[vid]
+        stats = item.get("statistics", {})
+        views = int(stats.get("viewCount", 0))
+        likes = int(stats.get("likeCount", 0))
+        comments = int(stats.get("commentCount", 0))
+
+        avg_dur_s = None
+        avg_pct = None
+        subs_gained = 0
+        try:
+            ar = (
+                yt_analytics.reports()
+                .query(
+                    ids="channel==MINE",
+                    startDate=start_date,
+                    endDate=end_date,
+                    metrics="views,averageViewDuration,averageViewPercentage,subscribersGained",
+                    filters=f"video=={vid}",
+                )
+                .execute()
+            )
+            rows = ar.get("rows", [])
+            if rows:
+                _, avg_dur_s, avg_pct, subs_gained = rows[0]
+        except Exception as exc:
+            print(f"[Analytics] YT Analytics warning for {vid}: {exc}")
+
+        meta = json.loads((ROOT / ep["metadata_path"]).read_text(encoding="utf-8"))
+        records.append(
+            {
+                "platform": "youtube_shorts",
+                "slug": ep["slug"],
+                "title": meta["youtube_shorts"]["title"],
+                "visual_format": meta.get("visual_format", "unknown"),
+                "video_id": vid,
+                "url": f"https://youtube.com/shorts/{vid}",
+                "views": views,
+                "likes": likes,
+                "comments": comments,
+                "saves": 0,
+                "shares": 0,
+                "avg_watch_sec": round(float(avg_dur_s), 1) if avg_dur_s is not None else None,
+                "retention_pct": round(float(avg_pct), 1) if avg_pct is not None else None,
+                "subs_gained": int(subs_gained or 0),
+            }
+        )
+    return records
+
+
+def fetch_instagram_metrics(schedule: dict) -> list[dict]:
+    ig_user = os.getenv("IG_USER_ID", "").strip()
+    token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not ig_user or not token:
+        print("[Analytics] Skipping live Instagram fetch: IG credentials not set.")
+        return []
+
+    import requests
+
+    records = []
+    for ep in schedule.get("episodes", []):
+        res = ep.get("slots", {}).get("instagram_reels", {}).get("publish_result", {})
+        media_id = res.get("media_id")
+        if not media_id:
+            continue
+
+        meta = json.loads((ROOT / ep["metadata_path"]).read_text(encoding="utf-8"))
+        try:
+            r = requests.get(
+                f"{GRAPH_API_BASE}/{media_id}/insights",
+                params={
+                    "metric": "plays,reach,likes,comments,saved,shares,ig_reels_avg_watch_time",
+                    "access_token": token,
+                },
+                timeout=30,
+            )
+            r.raise_for_status()
+            m = {x["name"]: x["values"][0]["value"] for x in r.json().get("data", []) if x.get("values")}
+        except Exception as exc:
+            print(f"[Analytics] IG Insights warning for {media_id}: {exc}")
+            m = {}
+
+        avg_ms = m.get("ig_reels_avg_watch_time")
+        avg_sec = round(float(avg_ms) / 1000.0, 1) if avg_ms else None
+        views = int(m.get("plays", m.get("reach", 0)))
+        # Estimate retention assuming ~60s baseline if duration unknown
+        est_ret = round(min(100.0, (avg_sec / 60.0) * 100.0), 1) if avg_sec else None
+
+        records.append(
+            {
+                "platform": "instagram_reels",
+                "slug": ep["slug"],
+                "title": meta["youtube_shorts"]["title"],
+                "visual_format": meta.get("visual_format", "unknown"),
+                "media_id": media_id,
+                "views": views,
+                "reach": int(m.get("reach", 0)),
+                "likes": int(m.get("likes", 0)),
+                "comments": int(m.get("comments", 0)),
+                "saves": int(m.get("saved", 0)),
+                "shares": int(m.get("shares", 0)),
+                "avg_watch_sec": avg_sec,
+                "retention_pct": est_ret,
+            }
+        )
+    return records
+
+
+def build_sample_records() -> list[dict]:
+    """Realistic dry-run sample data to verify diagnosis, growth delta & Telegram formatting."""
+    return [
+        {
+            "platform": "youtube_shorts",
+            "slug": "ep04_two_minute_reset",
+            "title": "Too Tired to Pray? Try This 2-Minute Reset (Surah Al-Baqarah 2:186)",
+            "visual_format": "lumreels_044_3d_papercut_popup_book",
+            "views": 4820,
+            "likes": 412,
+            "comments": 68,
+            "saves": 0,
+            "shares": 94,
+            "avg_watch_sec": 49.6,
+            "retention_pct": 69.6,
+            "subs_gained": 41,
+        },
+        {
+            "platform": "instagram_reels",
+            "slug": "ep04_two_minute_reset",
+            "title": "Too Tired to Pray? Try This 2-Minute Reset (Surah Al-Baqarah 2:186)",
+            "visual_format": "lumreels_044_3d_papercut_popup_book",
+            "views": 6350,
+            "reach": 5400,
+            "likes": 590,
+            "comments": 82,
+            "saves": 418,
+            "shares": 215,
+            "avg_watch_sec": 42.8,
+            "retention_pct": 60.1,
+        },
+        {
+            "platform": "youtube_shorts",
+            "slug": "ep03_prophetic_gentleness",
+            "title": "Why Softness Is Actually the Strongest Thing in the Room (Sahih Muslim 2594a)",
+            "visual_format": "lumreels_081_3d_kintsugi_gold",
+            "views": 1940,
+            "likes": 145,
+            "comments": 19,
+            "saves": 0,
+            "shares": 21,
+            "avg_watch_sec": 19.2,
+            "retention_pct": 40.3,
+            "subs_gained": 9,
+        },
+    ]
+
+
+def diagnose_retention(rec: dict) -> list[str]:
+    """Explain WHY viewers dropped off early and what specific fix to apply."""
+    reasons = []
+    ret = rec.get("retention_pct")
+    avg_s = rec.get("avg_watch_sec")
+    views = max(1, rec.get("views", 0))
+    save_rate = (rec.get("saves", 0) / views) * 100.0
+    comment_rate = (rec.get("comments", 0) / views) * 100.0
+
+    if ret is not None:
+        if ret < 45.0:
+            reasons.append(
+                f"Retensi rendah ({ret}% / rata-rata {avg_s}s): 3 detik pertama belum cukup memancing rasa penasaran (perkuat Open-Loop hook & gerakkan visual 3D sejak detik 0.5)."
+            )
+        elif ret < 62.0:
+            reasons.append(
+                f"Penonton mulai turun di tengah ({ret}% / {avg_s}s): tambahkan visual pattern-interrupt (perubahan pose Avatar Opsi B + transisi 3D + foley SFX) tiap 4-6 detik."
+            )
+        else:
+            reasons.append(
+                f"Retensi kuat ({ret}% / {avg_s}s): tempo Formula Hybrid pelan-hangat & struktur langkah praktis berhasil menahan penonton sampai akhir!"
+            )
+    else:
+        reasons.append("Data durasi tonton belum tersedia dari API (tunggu 24-48 jam setelah tayang).")
+
+    if rec["platform"] == "instagram_reels" and save_rate < 2.0 and views >= 200:
+        reasons.append(
+            f"Rasio Save rendah ({save_rate:.1f}%): tampilkan badge 'SAVE THIS FIRST' di detik ke-3 dan kartu ringkasan 3 langkah praktis."
+        )
+    if comment_rate < 0.8 and views >= 200:
+        reasons.append(
+            f"Komentar masih minim ({comment_rate:.1f}%): pakai CTA 1 kata spesifik (contoh: Comment 'PEACE' / 'AAMIIN') untuk memicu algoritma."
+        )
+    return reasons
+
+
+def generate_content_expansion(top_rec: dict) -> list[str]:
+    """Generate concrete sequel & spin-off content ideas from the highest-performing video."""
+    slug = top_rec["slug"]
+    fmt = top_rec.get("visual_format", "LumReels 3D")
+    title = top_rec["title"]
+
+    ideas = [
+        f"1) Sekuel Langsung (Part 2): Angkat masalah lanjutan dari '{title[:52]}...' dengan gaya visual serupa ({fmt}) + Avatar Adaptive-Style 380px.",
+        "2) Format '3 Langkah 2-Menit' Versi Situasi Baru: Contoh — 'Too Anxious to Sleep? 2-Minute Night Reset (Ayat Al-Kursi)' atau 'When Your Chest Feels Too Tight (QS Ash-Sharh 94:5-6)'.",
+        "3) Sudut Pandang Kebalikan / Myth-Buster: Jawab 1 keberatan terbesar di kolom komentar top video tersebut dengan struktur Formula Hybrid (Hook -> Save -> Ayat -> 3 Langkah -> Keyword CTA).",
+    ]
+
+    # Optional AI enrichment via Gemini if GEMINI_API_KEY is configured in GitHub Secrets
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if gemini_key:
+        try:
+            import requests
+
+            prompt = (
+                f"Channel dakwah bahasa Inggris @ummuclam (target USA, gaya hangat tenang Formula Hybrid). "
+                f"Video terlaris kami: '{title}' (format visual: {fmt}, views: {top_rec['views']}, "
+                f"retensi: {top_rec.get('retention_pct')}%). "
+                f"Berikan 3 ide sekuel konten lanjutan yang singkat (masing-masing 1 kalimat dalam Bahasa Indonesia, "
+                f"sebutkan judul Inggris + surat/hadis + alasan kenapa potensial viral)."
+            )
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}",
+                json={"contents": [{"parts": [{"text": prompt}]}]},
+                timeout=30,
+            )
+            if r.ok:
+                txt = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if txt:
+                    ideas = [ln.strip() for ln in txt.splitlines() if ln.strip()][:5]
+        except Exception as exc:
+            print(f"[Analytics] Optional Gemini enrichment skipped: {exc}")
+    return ideas
+
+
+def load_history() -> list[dict]:
+    if HISTORY_PATH.exists():
+        return json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+    return []
+
+
+def compute_growth_delta(history: list[dict], total_views: int, total_saves: int, avg_ret: float) -> str:
+    if not history:
+        return "Snapshot pertama tercatat — minggu depan otomatis tampil persen kenaikan views, saves & retensi."
+    prev = history[-1]
+    prev_v = max(1, prev.get("total_views", 0))
+    prev_s = max(1, prev.get("total_saves", 0))
+    dv = ((total_views - prev_v) / prev_v) * 100.0
+    ds = ((total_saves - prev_s) / prev_s) * 100.0
+    dr = avg_ret - float(prev.get("avg_retention_pct", avg_ret))
+    return (
+        f"Dibanding laporan sebelumnya ({prev['date_ny']}): "
+        f"Views {dv:+.1f}% | Saves {ds:+.1f}% | Retensi {dr:+.1f} poin%"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Ummuclam YT & IG Analytics Monitor + Telegram Reporter")
+    parser.add_argument("--dry-run", action="store_true", help="Run with realistic sample data & print Telegram report")
+    args = parser.parse_args()
+
+    ANALYTICS_DIR.mkdir(parents=True, exist_ok=True)
+    schedule = json.loads(SCHEDULE_PATH.read_text(encoding="utf-8"))
+    now_ny = datetime.now(NY_TZ)
+
+    if args.dry_run:
+        records = build_sample_records()
+    else:
+        records = fetch_youtube_metrics(schedule) + fetch_instagram_metrics(schedule)
+
+    if not records:
+        msg = (
+            f"<b>📊 LAPORAN PANTAU @ummuclam ({now_ny.strftime('%d %b %Y')})</b>\n"
+            "Belum ada video berstatus <code>published</code> dengan ID YouTube/IG di <code>episodes_schedule.json</code>.\n"
+            "Laporan retensi & rekomendasi konten akan otomatis aktif setelah episode pertama tayang."
+        )
+        send_telegram_message(msg, dry_run=args.dry_run)
+        return
+
+    sorted_recs = sorted(records, key=lambda r: r.get("views", 0), reverse=True)
+    top_rec = sorted_recs[0]
+    weak_recs = sorted(
+        [r for r in records if r.get("retention_pct") is not None],
+        key=lambda r: r["retention_pct"],
+    )
+    lowest_ret_rec = weak_recs[0] if weak_recs else top_rec
+
+    total_views = sum(r.get("views", 0) for r in records)
+    total_saves = sum(r.get("saves", 0) for r in records)
+    ret_vals = [r["retention_pct"] for r in records if r.get("retention_pct") is not None]
+    avg_ret = round(sum(ret_vals) / len(ret_vals), 1) if ret_vals else 0.0
+
+    history = load_history()
+    growth_line = compute_growth_delta(history, total_views, total_saves, avg_ret)
+    weak_diag = diagnose_retention(lowest_ret_rec)
+    top_diag = diagnose_retention(top_rec)
+    expansion_ideas = generate_content_expansion(top_rec)
+
+    # Save Markdown growth report into repo
+    md_lines = [
+        f"# Laporan Pantau & Perkembangan Konten `@ummuclam` ({now_ny.strftime('%Y-%m-%d %H:%M EST')})",
+        "",
+        f"**Ringkasan Pertumbuhan:** {growth_line}",
+        f"- Total Views Terpantau: **{total_views:,}**",
+        f"- Total Saves (IG): **{total_saves:,}**",
+        f"- Rata-rata Retensi Tonton: **{avg_ret}%**",
+        "",
+        "## 1. Konten Paling Banyak Ditonton (Top Performer)",
+        f"- **{top_rec['title']}** (`{top_rec['platform']}` · `{top_rec['visual_format']}`)",
+        f"- Views: **{top_rec['views']:,}** | Likes: **{top_rec['likes']:,}** | Comments: **{top_rec['comments']:,}** | Saves: **{top_rec.get('saves', 0):,}** | Avg Watch: **{top_rec.get('avg_watch_sec')}s ({top_rec.get('retention_pct')}%)**",
+        f"- Catatan: {top_diag[0]}",
+        "",
+        "## 2. Diagnosis Retensi (Kenapa Tidak Lama Menonton?)",
+        f"- Video paling perlu diperbaiki: **{lowest_ret_rec['title']}** (`{lowest_ret_rec['platform']}` — retensi **{lowest_ret_rec.get('retention_pct')}%** / **{lowest_ret_rec.get('avg_watch_sec')}s**)",
+    ]
+    for d in weak_diag:
+        md_lines.append(f"  - {d}")
+    md_lines += ["", "## 3. Cara Mengembangkan Konten dari Video Terlaris"]
+    for idea in expansion_ideas:
+        md_lines.append(f"- {idea}")
+
+    if not args.dry_run:
+        REPORT_MD_PATH.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+        history.append(
+            {
+                "date_ny": now_ny.strftime("%Y-%m-%d"),
+                "total_views": total_views,
+                "total_saves": total_saves,
+                "avg_retention_pct": avg_ret,
+                "top_slug": top_rec["slug"],
+                "records": records,
+            }
+        )
+        HISTORY_PATH.write_text(json.dumps(history[-52:], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Send concise structured report to Telegram
+    tg_msg = (
+        f"<b>📊 LAPORAN PERKEMBANGAN YT & IG — @ummuclam</b>\n"
+        f"<i>{now_ny.strftime('%d %b %Y · %H:%M EST')}</i>\n\n"
+        f"<b>📈 Pertumbuhan:</b>\n{growth_line}\n"
+        f"• Total Views: <b>{total_views:,}</b> | Saves: <b>{total_saves:,}</b> | Avg Retensi: <b>{avg_ret}%</b>\n\n"
+        f"<b>🏆 Konten Paling Banyak Ditonton:</b>\n"
+        f"• {top_rec['title'][:78]}\n"
+        f"• Platform: <code>{top_rec['platform']}</code> | Gaya: <code>{top_rec['visual_format']}</code>\n"
+        f"• Views: <b>{top_rec['views']:,}</b> | Avg Watch: <b>{top_rec.get('avg_watch_sec')}s ({top_rec.get('retention_pct')}%)</b> | Saves: <b>{top_rec.get('saves', 0)}</b>\n\n"
+        f"<b>🔍 Kenapa Penonton Tidak Lama Nonton (Perlu Ditingkatkan):</b>\n"
+        f"• <code>{lowest_ret_rec['slug']}</code> ({lowest_ret_rec['platform']} — {lowest_ret_rec.get('retention_pct')}%)\n"
+        + "\n".join(f"  - {r}" for r in weak_diag)
+        + "\n\n<b>🚀 Ide Pengembangan dari Konten Terlaris:</b>\n"
+        + "\n".join(f"• {idea}" for idea in expansion_ideas)
+    )
+    send_telegram_message(tg_msg, dry_run=args.dry_run)
+
+
+if __name__ == "__main__":
+    main()

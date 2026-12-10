@@ -1,0 +1,60 @@
+name: Ummuclam YT & IG Analytics Monitor + Telegram Report
+
+on:
+  # Runs twice weekly (Monday & Thursday 09:00 EST / 14:00 UTC / 21:00 WIB)
+  # to monitor views, retention drop-off, growth delta, and content expansion ideas.
+  schedule:
+    - cron: "0 14 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test laporan Telegram dengan data simulasi (tanpa simpan history)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch YT & IG Insights, Diagnose Retention & Notify Telegram
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/analytics_monitor.py --dry-run
+          else
+            python3 scripts/analytics_monitor.py
+          fi
+
+      - name: Commit growth snapshot & latest report
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -n "$(git status --porcelain analytics/ 2>/dev/null)" ]; then
+            git config user.name "ummuclam-bot"
+            git config user.email "bot@ummuclam.local"
+            git add analytics/
+            git commit -m "chore(analytics): update YT & IG performance history and growth report"
+            git push
+          fi

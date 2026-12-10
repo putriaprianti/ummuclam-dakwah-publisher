@@ -1,0 +1,153 @@
+{
+  "channel": "Ummuclam",
+  "handle": "@ummuclam",
+  "target_audience": "USA Public Prime Time",
+  "timezone": "America/New_York",
+  "prime_time_guide_usa": {
+    "instagram_reels_peak": "Tue / Thu / Sat 6:30 PM EST (3:30 PM PST | 06:30 WIB besoknya)",
+    "youtube_shorts_peak": "Fri 9:30 AM EST Jumu'ah Special (21:30 WIB) & Tue/Thu 6:30 PM EST",
+    "instagram_feed_4x5_peak": "Sat / Sun 11:00 AM EST (23:00 WIB)"
+  },
+  "episodes": [
+    {
+      "episode": 1,
+      "slug": "ep01_surah_ad_duha",
+      "release_tag": "ep01-surah-ad-duha",
+      "metadata_path": "episodes/ep01_surah_ad_duha/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ad_duha_25d_surah_v3_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep01_9x16.png",
+        "ig_post_4x5": "ig_post_ep01_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-12T18:30:00-05:00",
+          "wib_label": "Minggu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-13T11:00:00-05:00",
+          "wib_label": "Minggu 23:00 WIB",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2026-12-13T11:00:00-05:00",
+          "wib_label": "Minggu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 2,
+      "slug": "ep02_one_tiny_step",
+      "release_tag": "ep02-one-tiny-step",
+      "metadata_path": "episodes/ep02_one_tiny_step/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep02_one_tiny_step_real3d_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep02_9x16.png",
+        "ig_post_4x5": "ig_post_ep02_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-15T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-15T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2026-12-19T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 3,
+      "slug": "ep03_prophetic_gentleness",
+      "release_tag": "ep03-kintsugi-gold",
+      "metadata_path": "episodes/ep03_prophetic_gentleness/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep03_kintsugi_lumreels_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep03_kintsugi_9x16.png",
+        "ig_post_4x5": "ig_post_ep03_kintsugi_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-17T18:30:00-05:00",
+          "wib_label": "Jumat 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-18T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2026-12-20T11:00:00-05:00",
+          "wib_label": "Minggu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 4,
+      "slug": "ep04_two_minute_reset",
+      "release_tag": "ep04-two-minute-reset",
+      "metadata_path": "episodes/ep04_two_minute_reset/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep04_two_minute_reset_popup3d_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep04_9x16.png",
+        "ig_post_4x5": "ig_post_ep04_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-22T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-25T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2026-12-26T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 5,
+      "slug": "ep05_chest_feels_tight",
+      "release_tag": "ep05-frosted-glass",
+      "metadata_path": "episodes/ep05_chest_feels_tight/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep05_chest_feels_tight_frosted_glass_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep05_9x16.png",
+        "ig_post_4x5": "ig_post_ep05_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-29T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-01T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-01-02T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    }
+  ]
+}

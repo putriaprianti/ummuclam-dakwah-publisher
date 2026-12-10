@@ -1,0 +1,64 @@
+name: Ummuclam Auto-Reply Public Comments (Adaptive Language & Tone)
+
+on:
+  # Runs every 3 hours to reply promptly to public comments on YouTube & Instagram
+  # matching each commenter's language and style (sopan / tongkrongan / gaul / santai).
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      max_replies:
+        description: "Maksimal balasan per eksekusi (anti-spam)"
+        required: true
+        default: "15"
+      dry_run:
+        description: "Test mode (uji deteksi bahasa & gaya sopan/tongkrongan/gaul/santai)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  engage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Reply to Public Comments & Report Summary to Telegram
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          ARGS="--max-replies ${{ inputs.max_replies || '15' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python3 scripts/engage_comments.py $ARGS
+
+      - name: Save replied comment IDs state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -n "$(git status --porcelain analytics/replied_comments.json 2>/dev/null)" ]; then
+            git config user.name "ummuclam-bot"
+            git config user.email "bot@ummuclam.local"
+            git add analytics/replied_comments.json
+            git commit -m "chore(engage): save replied public comment IDs"
+            git push
+          fi
