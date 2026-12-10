@@ -92,6 +92,43 @@ def test_instagram() -> tuple[bool, str]:
 
     import requests
 
+    # Check granted permissions & linked IG Business accounts (safe read-only metadata, never logs token)
+    granted = []
+    try:
+        pr = requests.get(
+            "https://graph.facebook.com/v21.0/me/permissions",
+            params={"access_token": tok},
+            timeout=15,
+        )
+        if pr.status_code == 200:
+            granted = sorted(p["permission"] for p in pr.json().get("data", []) if p.get("status") == "granted")
+            print(f"[Instagram Permissions] {granted}")
+    except Exception as exc:
+        print(f"[Instagram Permissions] check error: {exc}")
+
+    discovered_ig = []
+    try:
+        ar = requests.get(
+            "https://graph.facebook.com/v21.0/me/accounts",
+            params={"fields": "id,name,instagram_business_account{id,username}", "access_token": tok},
+            timeout=15,
+        )
+        if ar.status_code == 200:
+            pages = ar.json().get("data", [])
+            print(f"[Instagram Pages Count] {len(pages)}")
+            for pg in pages:
+                ig_node = pg.get("instagram_business_account") or {}
+                print(
+                    f"[Instagram Page] name={pg.get('name')!r} page_id={pg.get('id')} "
+                    f"ig_id={ig_node.get('id')} ig_username={ig_node.get('username')}"
+                )
+                if ig_node.get("id"):
+                    discovered_ig.append((ig_node.get("id"), ig_node.get("username"), pg.get("name")))
+        else:
+            print(f"[Instagram Pages] HTTP {ar.status_code}: {ar.text[:200]}")
+    except Exception as exc:
+        print(f"[Instagram Pages] check error: {exc}")
+
     # Verify IG Business/Creator account node & basic fields (read-only)
     r = requests.get(
         f"https://graph.facebook.com/v21.0/{uid}",
@@ -106,7 +143,10 @@ def test_instagram() -> tuple[bool, str]:
             err = r.json().get("error", {}).get("message", r.text[:200])
         except Exception:
             err = r.text[:200]
-        return False, f"HTTP {r.status_code}: {err}"
+        hint = ""
+        if discovered_ig:
+            hint = " | Found linked IG: " + ", ".join(f"@{u} (id={i})" for i, u, _ in discovered_ig)
+        return False, f"HTTP {r.status_code}: {err}{hint}"
 
     data = r.json()
     uname = data.get("username", "unknown")
@@ -114,21 +154,9 @@ def test_instagram() -> tuple[bool, str]:
     foll = data.get("followers_count", 0)
     media = data.get("media_count", 0)
 
-    # Check granted scopes if /me/permissions is accessible
-    perms_note = ""
-    try:
-        pr = requests.get(
-            "https://graph.facebook.com/v21.0/me/permissions",
-            params={"access_token": tok},
-            timeout=15,
-        )
-        if pr.status_code == 200:
-            granted = [p["permission"] for p in pr.json().get("data", []) if p.get("status") == "granted"]
-            needed = {"instagram_content_publish", "instagram_manage_insights", "instagram_manage_comments"}
-            missing = sorted(needed - set(granted))
-            perms_note = " | Scopes: OK" if not missing else f" | Missing scopes: {', '.join(missing)}"
-    except Exception:
-        pass
+    needed = {"instagram_content_publish", "instagram_manage_insights", "instagram_manage_comments"}
+    missing = sorted(needed - set(granted)) if granted else []
+    perms_note = " | Scopes: OK" if (granted and not missing) else (f" | Missing scopes: {', '.join(missing)}" if missing else "")
 
     return True, f"@{uname} ({name}) | Followers: {foll} | Posts: {media}{perms_note}"
 
