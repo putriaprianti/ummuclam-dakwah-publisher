@@ -25,6 +25,27 @@ def release_asset_url(repo: str, tag: str, filename: str) -> str:
     return f"https://github.com/{repo}/releases/download/{tag}/{filename}"
 
 
+def drive_direct_url(file_id: str) -> str:
+    return f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
+
+
+def resolve_asset_url(repo: str, tag: str, filename: str | None, drive_id: str | None, dry_run: bool) -> str | None:
+    if not filename and not drive_id:
+        return None
+    gh_url = release_asset_url(repo, tag, filename) if filename else None
+    if dry_run or not drive_id:
+        return gh_url or (drive_direct_url(drive_id) if drive_id else None)
+    if gh_url:
+        try:
+            import requests
+            r = requests.head(gh_url, allow_redirects=True, timeout=15)
+            if r.status_code == 200:
+                return gh_url
+        except Exception:
+            pass
+    return drive_direct_url(drive_id)
+
+
 def is_due(iso_str: str, now_ny: datetime) -> bool:
     if not iso_str:
         return False
@@ -76,10 +97,11 @@ def main():
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         tag = item["release_tag"]
         assets = item["assets"]
+        df = meta.get("drive_files", {})
 
-        video_url = release_asset_url(repo, tag, assets["video_9x16"])
-        thumb_url = release_asset_url(repo, tag, assets["thumbnail_9x16"]) if assets.get("thumbnail_9x16") else None
-        post_url = release_asset_url(repo, tag, assets["ig_post_4x5"]) if assets.get("ig_post_4x5") else None
+        video_url = resolve_asset_url(repo, tag, assets.get("video_9x16"), df.get("video_9x16_id"), args.dry_run)
+        thumb_url = resolve_asset_url(repo, tag, assets.get("thumbnail_9x16"), df.get("thumbnail_9x16_id"), args.dry_run)
+        post_url = resolve_asset_url(repo, tag, assets.get("ig_post_4x5"), df.get("ig_post_4x5_id"), args.dry_run)
 
         platforms_to_check = (
             ["youtube_shorts", "instagram_reels", "instagram_post"]

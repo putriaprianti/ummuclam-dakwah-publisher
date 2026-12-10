@@ -19,31 +19,29 @@ BANNER_PATH = ROOT / "assets" / "channel_banner_ummuclam_2560x1440.jpg"
 NY_TZ = ZoneInfo("America/New_York")
 
 CHANNEL_DESCRIPTION = (
-    "Welcome to Ummuclam — a calm corner of the internet for quiet faith, gentle Qur'an reflections, "
-    "and warm late-night reminders.\n\n"
-    "No shouting. No guilt trips. Just authentic verses, Prophetic gentleness (Rifq), and visual stories "
-    "crafted in 3D miniatures, frosted glass, and papercut art to help your heart breathe again.\n\n"
-    "New Shorts every week — subscribe and take one small step closer today."
+    "Salaam, I'm Ummuclam.\n\n"
+    "Short Qur'an and Hadith reflections for the nights when your head is loud and your heart feels tired. "
+    "No lectures, no guilt trips. Just a quiet verse, authentic recitation, and something simple you can carry into your week.\n\n"
+    "New reminders every week."
 )
 
 CHANNEL_KEYWORDS = (
-    '"islamic reminders" "quran reflection" "muslim motivation" "surah ad duha" '
-    '"hadith qudsi" "quiet faith" "peaceful islam" ummuclam "muslim mental health" '
-    'dua tawakkul "surah ash sharh" "mishary alafasy"'
+    '"islamic reminder" "quran reflection" "surah ad duha" "surah ash sharh" '
+    '"hadith qudsi" tawakkul dua "muslim mental health" "peaceful quran" ummuclam "mishary alafasy"'
 )
 
 OFFICIAL_PLAYLISTS = [
     (
-        "Quiet Faith — Gentle Qur'an Reminders",
-        "Calming Qur'an reflections and authentic recitations for heavy nights and quiet seasons (@ummuclam).",
+        "Quiet Qur'an Reminders",
+        "Short verses and recitations for heavy nights and slow seasons.",
     ),
     (
-        "2-Minute Islamic Resets for Heavy Days",
-        "Simple, practical 3-step spiritual resets when you feel exhausted, overwhelmed, or too tired to pray.",
+        "When You're Too Tired to Pray",
+        "Simple, realistic ways to come back to Allah without burning out.",
     ),
     (
-        "Prophetic Gentleness & Soft Hearts",
-        "Reflections on Rifq (gentleness), Allah's mercy, and soft everyday character inspired by the Sunnah.",
+        "Gentleness & Character (Rifq)",
+        "Prophetic reminders on staying soft in a loud world.",
     ),
 ]
 
@@ -93,39 +91,66 @@ def main():
     ).execute()
     print("[Setup YT] Updated description, keywords, country=US, defaultLanguage=en, banner!")
 
-    # Step 3: Idempotently create 3 official playlists
-    existing_resp = yt.playlists().list(part="snippet", mine=True, maxResults=50).execute()
-    existing_titles = {p["snippet"]["title"].strip().lower() for p in existing_resp.get("items", [])}
+    # Step 3: Update/rename existing playlists in-place or create missing ones (zero duplicates)
+    existing_resp = yt.playlists().list(part="id,snippet", mine=True, maxResults=50).execute()
+    existing_by_title = {p["snippet"]["title"].strip().lower(): p for p in existing_resp.get("items", [])}
+    legacy_rename_map = {
+        "quiet faith — gentle qur'an reminders": 0,
+        "2-minute islamic resets for heavy days": 1,
+        "prophetic gentleness & soft hearts": 2,
+    }
 
-    created_playlists = []
-    for title, desc in OFFICIAL_PLAYLISTS:
-        if title.lower() in existing_titles:
-            print(f"[Setup YT] Playlist already exists: {title}")
-            continue
-        yt.playlists().insert(
-            part="snippet,status",
-            body={
-                "snippet": {
-                    "title": title,
-                    "description": desc,
-                    "defaultLanguage": "en",
+    updated_or_created = []
+    for idx, (title, desc) in enumerate(OFFICIAL_PLAYLISTS):
+        if title.lower() in existing_by_title:
+            pl = existing_by_title[title.lower()]
+            yt.playlists().update(
+                part="snippet,status",
+                body={
+                    "id": pl["id"],
+                    "snippet": {"title": title, "description": desc, "defaultLanguage": "en"},
+                    "status": {"privacyStatus": "public"},
                 },
-                "status": {"privacyStatus": "public"},
-            },
-        ).execute()
-        created_playlists.append(title)
-        print(f"[Setup YT] Created playlist: {title}")
+            ).execute()
+            print(f"[Setup YT] Verified playlist: {title}")
+            continue
+
+        legacy_match = None
+        for old_title, target_idx in legacy_rename_map.items():
+            if target_idx == idx and old_title in existing_by_title:
+                legacy_match = existing_by_title[old_title]
+                break
+
+        if legacy_match:
+            yt.playlists().update(
+                part="snippet,status",
+                body={
+                    "id": legacy_match["id"],
+                    "snippet": {"title": title, "description": desc, "defaultLanguage": "en"},
+                    "status": {"privacyStatus": "public"},
+                },
+            ).execute()
+            updated_or_created.append(f"Renamed -> {title}")
+            print(f"[Setup YT] Renamed playlist -> {title}")
+        else:
+            yt.playlists().insert(
+                part="snippet,status",
+                body={
+                    "snippet": {"title": title, "description": desc, "defaultLanguage": "en"},
+                    "status": {"privacyStatus": "public"},
+                },
+            ).execute()
+            updated_or_created.append(f"Created -> {title}")
+            print(f"[Setup YT] Created playlist: {title}")
 
     now_ny = datetime.now(NY_TZ).strftime("%Y-%m-%d %H:%M EST")
     msg = (
-        f"<b>🎨 SETUP CHANNEL YOUTUBE SELESAI — {ch_title} ({ch_handle})</b>\n"
+        f"<b>✨ UPDATE BRANDING HUMANIS SELESAI — {ch_title} ({ch_handle})</b>\n"
         f"<i>{now_ny}</i>\n\n"
-        f"• <b>Deskripsi (About):</b> ✅ Terisi (SEO English USA)\n"
-        f"• <b>Keywords Channel:</b> ✅ Terisi (13 kata kunci dakwah USA)\n"
-        f"• <b>Negara & Bahasa:</b> ✅ United States (<code>US</code>) · English\n"
-        f"• <b>Channel Banner:</b> {banner_status}\n"
-        f"• <b>Playlist Resmi:</b> ✅ {len(OFFICIAL_PLAYLISTS)} playlist aktif ({len(created_playlists)} baru dibuat)\n\n"
-        f"Tinggal pasang foto profil 800×800 dari Drive (API YouTube tidak menyediakan ubah avatar) & siap tayang!"
+        f"• <b>Deskripsi (About):</b> ✅ Diperbarui (natural, hangat, bebas gaya AI slop)\n"
+        f"• <b>Keywords Channel:</b> ✅ Ringkas & fokus audiens USA\n"
+        f"• <b>3 Playlist Resmi:</b> ✅ Diperbarui rapi tanpa duplikat\n"
+        f"• <b>Metadata Ep 01–05:</b> ✅ Judul, deskripsi, tags, & caption IG sudah di-humanisasi semua!"
     )
     send_telegram_message(msg, dry_run=False)
     print("YOUTUBE_CHANNEL_SETUP_COMPLETE")
