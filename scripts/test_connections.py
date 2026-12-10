@@ -84,6 +84,55 @@ def test_youtube() -> tuple[bool, str]:
     return True, info
 
 
+def test_instagram() -> tuple[bool, str]:
+    uid = os.getenv("IG_USER_ID", "").strip().strip('"').strip("'")
+    tok = os.getenv("IG_ACCESS_TOKEN", "").strip().strip('"').strip("'")
+    if not uid or not tok:
+        return False, "IG_USER_ID or IG_ACCESS_TOKEN not configured"
+
+    import requests
+
+    # Verify IG Business/Creator account node & basic fields (read-only)
+    r = requests.get(
+        f"https://graph.facebook.com/v21.0/{uid}",
+        params={
+            "fields": "id,username,name,followers_count,media_count",
+            "access_token": tok,
+        },
+        timeout=25,
+    )
+    if r.status_code != 200:
+        try:
+            err = r.json().get("error", {}).get("message", r.text[:200])
+        except Exception:
+            err = r.text[:200]
+        return False, f"HTTP {r.status_code}: {err}"
+
+    data = r.json()
+    uname = data.get("username", "unknown")
+    name = data.get("name", "")
+    foll = data.get("followers_count", 0)
+    media = data.get("media_count", 0)
+
+    # Check granted scopes if /me/permissions is accessible
+    perms_note = ""
+    try:
+        pr = requests.get(
+            "https://graph.facebook.com/v21.0/me/permissions",
+            params={"access_token": tok},
+            timeout=15,
+        )
+        if pr.status_code == 200:
+            granted = [p["permission"] for p in pr.json().get("data", []) if p.get("status") == "granted"]
+            needed = {"instagram_content_publish", "instagram_manage_insights", "instagram_manage_comments"}
+            missing = sorted(needed - set(granted))
+            perms_note = " | Scopes: OK" if not missing else f" | Missing scopes: {', '.join(missing)}"
+    except Exception:
+        pass
+
+    return True, f"@{uname} ({name}) | Followers: {foll} | Posts: {media}{perms_note}"
+
+
 def main():
     now_ny = datetime.now(NY_TZ).strftime("%Y-%m-%d %H:%M EST")
     print(f"[Test] Running live read-only connection check at {now_ny}...")
@@ -97,18 +146,33 @@ def main():
         yt_detail = str(exc)
         print(f"[YouTube] ERROR: {yt_detail}")
 
-    ig_ready = bool(os.getenv("IG_USER_ID", "").strip() and os.getenv("IG_ACCESS_TOKEN", "").strip())
-    ig_status = "✅ Terisi" if ig_ready else "⏳ Belum diisi (akan dilewati otomatis sampai siap)"
+    ig_configured = bool(os.getenv("IG_USER_ID", "").strip() and os.getenv("IG_ACCESS_TOKEN", "").strip())
+    ig_ok = False
+    ig_detail = "Belum diisi"
+    if ig_configured:
+        try:
+            ig_ok, ig_detail = test_instagram()
+            print(f"[Instagram] {'OK' if ig_ok else 'FAIL'}: {ig_detail}")
+        except Exception as exc:
+            ig_detail = str(exc)
+            print(f"[Instagram] ERROR: {ig_detail}")
+    else:
+        print("[Instagram] Skipped: secrets not configured yet.")
 
     safe_yt = yt_detail.replace("<", "&lt;").replace(">", "&gt;")
+    safe_ig = ig_detail.replace("<", "&lt;").replace(">", "&gt;")
+    ig_line = (
+        f"• <b>Instagram API:</b> {'✅ TERHUBUNG' if ig_ok else '❌ GAGAL'}\n  <code>{safe_ig}</code>\n"
+        if ig_configured
+        else "• <b>Instagram API:</b> ⏳ Belum diisi\n"
+    )
     tg_msg = (
         f"<b>🧪 UJI KONEKSI AUTO-PUBLISHER — @ummuclam</b>\n"
         f"<i>{now_ny}</i>\n\n"
         f"• <b>YouTube API:</b> {'✅ TERHUBUNG' if yt_ok else '❌ GAGAL'}\n"
         f"  <code>{safe_yt}</code>\n"
-        f"• <b>Telegram Bot:</b> ✅ TERHUBUNG (pesan ini bukti koneksi aktif!)\n"
-        f"• <b>Instagram API:</b> {ig_status}\n\n"
-        f"Sistem siap jalan untuk <b>YouTube Shorts + Laporan Telegram</b>!"
+        f"{ig_line}"
+        f"• <b>Telegram Bot:</b> ✅ TERHUBUNG\n"
     )
 
     tg_ok = False
@@ -119,9 +183,9 @@ def main():
     except Exception as exc:
         print(f"[Telegram] ERROR: {exc}")
 
-    if not (yt_ok and tg_ok):
+    if not (yt_ok and tg_ok and (not ig_configured or ig_ok)):
         sys.exit(1)
-    print("ALL_YT_TG_CHECKS_PASSED")
+    print("ALL_YT_IG_TG_CHECKS_PASSED")
 
 
 if __name__ == "__main__":
