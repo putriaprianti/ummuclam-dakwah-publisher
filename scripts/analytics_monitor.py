@@ -333,6 +333,48 @@ def compute_growth_delta(history: list[dict], total_views: int, total_saves: int
     )
 
 
+def analyze_view_fluctuations(records: list[dict]) -> list[str]:
+    """Diagnose why views rise sharply on some episodes and drop on others, with concrete fixes."""
+    if len(records) < 2:
+        return [
+            "Baru ada 1 konten terpantau — setelah 2–3 episode tayang, analisa naik-turun views antar-gaya visual otomatis aktif."
+        ]
+
+    by_views = sorted(records, key=lambda r: r.get("views", 0), reverse=True)
+    hi = by_views[0]
+    lo = by_views[-1]
+    hi_v = max(1, hi.get("views", 0))
+    lo_v = lo.get("views", 0)
+    drop_pct = round((1.0 - lo_v / hi_v) * 100.0, 1)
+
+    notes = [
+        f"Gap views tertinggi vs terendah: {hi['slug']} ({hi_v:,} views, {hi.get('visual_format')}) "
+        f"vs {lo['slug']} ({lo_v:,} views, {lo.get('visual_format')}) — selisih -{drop_pct}%."
+    ]
+    lo_ret = lo.get("retention_pct") or 0
+    hi_ret = hi.get("retention_pct") or 0
+    if hi_ret - lo_ret >= 10:
+        notes.append(
+            f"Penyebab utama drop: retensi {lo['slug']} ({lo_ret}%) jauh di bawah pemenang ({hi_ret}%). "
+            "Solusi: pangkas intro <=0.2s, pakai hook spesifik 2 detik pertama, dan ganti elemen visual tiap 4–6 detik."
+        )
+    if (lo.get("duration_sec") or 0) > 75:
+        notes.append(
+            f"Durasi {lo['slug']} ({lo.get('duration_sec')}s) terlalu panjang untuk feed Shorts/Reels. "
+            "Solusi: kunci durasi sweet spot 55–68 detik agar completion rate & rewatch naik."
+        )
+    if hi.get("visual_format") != lo.get("visual_format"):
+        notes.append(
+            f"Gaya '{hi.get('visual_format')}' mengungguli '{lo.get('visual_format')}'. "
+            "Solusi: naikkan porsi gaya pemenang ke 60% pada batch produksi berikutnya."
+        )
+    if len(notes) == 1:
+        notes.append(
+            "Performa antar-episode relatif stabil — pertahankan jadwal USA Prime Time dan uji variasi judul hook lebih emosional."
+        )
+    return notes
+
+
 def main():
     parser = argparse.ArgumentParser(description="Ummuclam YT & IG Analytics Monitor + Telegram Reporter")
     parser.add_argument("--dry-run", action="store_true", help="Run with realistic sample data & print Telegram report")
@@ -373,6 +415,7 @@ def main():
     growth_line = compute_growth_delta(history, total_views, total_saves, avg_ret)
     weak_diag = diagnose_retention(lowest_ret_rec)
     top_diag = diagnose_retention(top_rec)
+    fluct_notes = analyze_view_fluctuations(records)
     expansion_ideas = generate_content_expansion(top_rec)
 
     # Save Markdown growth report into repo
@@ -389,12 +432,18 @@ def main():
         f"- Views: **{top_rec['views']:,}** | Likes: **{top_rec['likes']:,}** | Comments: **{top_rec['comments']:,}** | Saves: **{top_rec.get('saves', 0):,}** | Avg Watch: **{top_rec.get('avg_watch_sec')}s ({top_rec.get('retention_pct')}%)**",
         f"- Catatan: {top_diag[0]}",
         "",
-        "## 2. Diagnosis Retensi (Kenapa Tidak Lama Menonton?)",
+        "## 2. Analisa Naik-Turun Views & Solusi",
+    ]
+    for fn in fluct_notes:
+        md_lines.append(f"- {fn}")
+    md_lines += [
+        "",
+        "## 3. Diagnosis Retensi (Kenapa Tidak Lama Menonton?)",
         f"- Video paling perlu diperbaiki: **{lowest_ret_rec['title']}** (`{lowest_ret_rec['platform']}` — retensi **{lowest_ret_rec.get('retention_pct')}%** / **{lowest_ret_rec.get('avg_watch_sec')}s**)",
     ]
     for d in weak_diag:
         md_lines.append(f"  - {d}")
-    md_lines += ["", "## 3. Cara Mengembangkan Konten dari Video Terlaris"]
+    md_lines += ["", "## 4. Cara Mengembangkan Konten dari Video Terlaris"]
     for idea in expansion_ideas:
         md_lines.append(f"- {idea}")
 
@@ -422,8 +471,9 @@ def main():
         f"• {top_rec['title'][:78]}\n"
         f"• Platform: <code>{top_rec['platform']}</code> | Gaya: <code>{top_rec['visual_format']}</code>\n"
         f"• Views: <b>{top_rec['views']:,}</b> | Avg Watch: <b>{top_rec.get('avg_watch_sec')}s ({top_rec.get('retention_pct')}%)</b> | Saves: <b>{top_rec.get('saves', 0)}</b>\n\n"
-        f"<b>🔍 Kenapa Penonton Tidak Lama Nonton (Perlu Ditingkatkan):</b>\n"
-        f"• <code>{lowest_ret_rec['slug']}</code> ({lowest_ret_rec['platform']} — {lowest_ret_rec.get('retention_pct')}%)\n"
+        f"<b>📉 Analisa Naik-Turun Views & Solusi:</b>\n"
+        + "\n".join(f"• {n}" for n in fluct_notes)
+        + f"\n\n<b>🔍 Diagnosis Retensi ({lowest_ret_rec['slug']} — {lowest_ret_rec.get('retention_pct')}%):</b>\n"
         + "\n".join(f"  - {r}" for r in weak_diag)
         + "\n\n<b>🚀 Ide Pengembangan dari Konten Terlaris:</b>\n"
         + "\n".join(f"• {idea}" for idea in expansion_ideas)
