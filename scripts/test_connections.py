@@ -22,12 +22,34 @@ def test_youtube() -> tuple[bool, str]:
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build
 
+    cid_raw = os.environ["YT_CLIENT_ID"]
+    csec_raw = os.environ["YT_CLIENT_SECRET"]
+    rtok_raw = os.environ["YT_REFRESH_TOKEN"]
+
+    cid = cid_raw.strip().strip('"').strip("'")
+    csec = csec_raw.strip().strip('"').strip("'")
+    rtok = rtok_raw.strip().strip('"').strip("'")
+
+    # Safe boolean format diagnostics (prints ZERO secret characters)
+    diag = {
+        "cid_ends_apps_googleusercontent": cid.endswith(".apps.googleusercontent.com"),
+        "cid_has_whitespace_or_json": any(ch in cid for ch in (" ", "\n", "{", "}")),
+        "csec_starts_GOCSPX": csec.startswith("GOCSPX-"),
+        "csec_has_whitespace_or_json": any(ch in csec for ch in (" ", "\n", "{", "}")),
+        "rtok_starts_1_double_slash": rtok.startswith("1//"),
+        "rtok_is_access_token_ya29": rtok.startswith("ya29."),
+        "rtok_is_auth_code_4_slash": rtok.startswith("4/"),
+        "rtok_has_quotes_or_whitespace": (rtok != rtok_raw) or any(ch in rtok for ch in (" ", "\n", "{", "}")),
+        "rtok_len_bucket": "short(<30)" if len(rtok) < 30 else ("normal(30-160)" if len(rtok) <= 160 else "long(>160)"),
+    }
+    print(f"[YouTube Format Check] {diag}")
+
     creds = Credentials(
         token=None,
-        refresh_token=os.environ["YT_REFRESH_TOKEN"].strip(),
+        refresh_token=rtok,
         token_uri="https://oauth2.googleapis.com/token",
-        client_id=os.environ["YT_CLIENT_ID"].strip(),
-        client_secret=os.environ["YT_CLIENT_SECRET"].strip(),
+        client_id=cid,
+        client_secret=csec,
     )
     creds.refresh(Request())
 
