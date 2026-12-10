@@ -148,6 +148,174 @@
           "status": "queued"
         }
       }
+    },
+    {
+      "episode": 6,
+      "slug": "ep06_stop_waiting_fixed",
+      "release_tag": "ep06-origami-lamp",
+      "metadata_path": "episodes/ep06_stop_waiting_fixed/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep06_stop_waiting_fixed_origami_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep06_9x16.png",
+        "ig_post_4x5": "ig_post_ep06_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-05T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-08T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-01-09T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 7,
+      "slug": "ep07_whisper_in_sujood",
+      "release_tag": "ep07-ocean-sunbeams",
+      "metadata_path": "episodes/ep07_whisper_in_sujood/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep07_whisper_in_sujood_ocean_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep07_9x16.png",
+        "ig_post_4x5": "ig_post_ep07_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-12T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-15T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-01-16T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 8,
+      "slug": "ep08_everyone_further_ahead",
+      "release_tag": "ep08-night-lanterns",
+      "metadata_path": "episodes/ep08_everyone_further_ahead/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep08_everyone_further_ahead_lanterns_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep08_9x16.png",
+        "ig_post_4x5": "ig_post_ep08_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-19T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-22T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-01-23T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 9,
+      "slug": "ep09_merciful_self_talk",
+      "release_tag": "ep09-watercolor-rifq",
+      "metadata_path": "episodes/ep09_merciful_self_talk/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep09_merciful_self_talk_watercolor_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep09_9x16.png",
+        "ig_post_4x5": "ig_post_ep09_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-26T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-29T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-01-30T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 10,
+      "slug": "ep10_disagree_with_wisdom",
+      "release_tag": "ep10-golden-clay",
+      "metadata_path": "episodes/ep10_disagree_with_wisdom/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep10_disagree_with_wisdom_clay_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep10_9x16.png",
+        "ig_post_4x5": "ig_post_ep10_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-02-02T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-02-05T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-02-06T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 11,
+      "slug": "ep11_overthinking_at_2am",
+      "release_tag": "ep11-2am-tawakkul",
+      "metadata_path": "episodes/ep11_overthinking_at_2am/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep11_overthinking_2am_frosted_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep11_9x16.png",
+        "ig_post_4x5": "ig_post_ep11_4x5.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-02-09T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-02-12T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "status": "queued"
+        },
+        "instagram_post": {
+          "publish_at_ny": "2027-02-13T11:00:00-05:00",
+          "wib_label": "Sabtu 23:00 WIB",
+          "status": "queued"
+        }
+      }
     }
   ]
 }
