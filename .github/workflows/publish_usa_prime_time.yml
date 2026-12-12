@@ -1,14 +1,11 @@
 name: Ummuclam Auto-Publish (USA Prime Time + Auto-Retry + Telegram)
 
 on:
-  # Runs automatically on USA Eastern Prime Time (EST = UTC-5)
-  #   - 23:30 UTC = 6:30 PM EST (3:30 PM PST / 06:30 WIB besoknya) -> USA Evening Reels/Shorts Peak
-  #   - 14:30 UTC = 9:30 AM EST (6:30 AM PST / 21:30 WIB)          -> Jumu'ah / Morning Peak
-  #   - 16:00 UTC = 11:00 AM EST (8:00 AM PST / 23:00 WIB)         -> Weekend Midday IG Feed Peak
+  # Polls at :05 and :35 every hour (off congested :00/:30 top-of-hour GitHub cron spikes).
+  # publish_dispatcher.py enforces exact America/New_York USA Prime Time (publish_at_ny)
+  # and exits cleanly in seconds when no episode slot is due yet.
   schedule:
-    - cron: "30 23 * * 2,4,6"
-    - cron: "30 14 * * 5"
-    - cron: "0 16 * * 6,0"
+    - cron: "5,35 * * * *"
   workflow_dispatch:
     inputs:
       episode:
