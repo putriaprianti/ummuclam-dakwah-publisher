@@ -4,9 +4,9 @@
   "target_audience": "USA Public Prime Time",
   "timezone": "America/New_York",
   "prime_time_guide_usa": {
-    "instagram_reels_peak": "Tue / Thu / Sat 6:30 PM EST (3:30 PM PST | 06:30 WIB besoknya)",
-    "youtube_shorts_peak": "Fri 9:30 AM EST Jumu'ah Special (21:30 WIB) & Tue/Thu 6:30 PM EST",
-    "instagram_feed_4x5_peak": "Sat / Sun 11:00 AM EST (23:00 WIB)"
+    "cadence": "DAILY (1 Episode / Hari — IG Reels + YouTube Shorts serentak)",
+    "reels_and_shorts_daily_peak": "Every day 6:30 PM EST (06:30 WIB besoknya) | Friday Jumu'ah Peak 9:30 AM EST (21:30 WIB)",
+    "instagram_feed_4x5_peak": "Next midday 11:30 AM EST (23:30 WIB) — 2nd daily IG touchpoint without cannibalizing Reels"
   },
   "episodes": [
     {
@@ -26,13 +26,13 @@
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-13T11:00:00-05:00",
-          "wib_label": "Minggu 23:00 WIB",
+          "publish_at_ny": "2026-12-12T18:30:00-05:00",
+          "wib_label": "Minggu 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-13T11:00:00-05:00",
-          "wib_label": "Minggu 23:00 WIB",
+          "publish_at_ny": "2026-12-13T11:30:00-05:00",
+          "wib_label": "Minggu 23:30 WIB",
           "status": "queued"
         }
       }
@@ -49,18 +49,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-15T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-13T18:30:00-05:00",
+          "wib_label": "Senin 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-15T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-13T18:30:00-05:00",
+          "wib_label": "Senin 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-19T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-14T11:30:00-05:00",
+          "wib_label": "Senin 23:30 WIB",
           "status": "queued"
         }
       }
@@ -77,18 +77,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-17T18:30:00-05:00",
-          "wib_label": "Jumat 06:30 WIB",
+          "publish_at_ny": "2026-12-14T18:30:00-05:00",
+          "wib_label": "Selasa 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-18T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-14T18:30:00-05:00",
+          "wib_label": "Selasa 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-20T11:00:00-05:00",
-          "wib_label": "Minggu 23:00 WIB",
+          "publish_at_ny": "2026-12-15T11:30:00-05:00",
+          "wib_label": "Selasa 23:30 WIB",
           "status": "queued"
         }
       }
@@ -105,18 +105,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-22T18:30:00-05:00",
+          "publish_at_ny": "2026-12-15T18:30:00-05:00",
           "wib_label": "Rabu 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-25T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-15T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-26T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-16T11:30:00-05:00",
+          "wib_label": "Rabu 23:30 WIB",
           "status": "queued"
         }
       }
@@ -133,18 +133,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-29T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-16T18:30:00-05:00",
+          "wib_label": "Kamis 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-01T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-16T18:30:00-05:00",
+          "wib_label": "Kamis 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-01-02T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-17T11:30:00-05:00",
+          "wib_label": "Kamis 23:30 WIB",
           "status": "queued"
         }
       }
@@ -161,18 +161,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-05T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-17T18:30:00-05:00",
+          "wib_label": "Jumat 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-08T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-17T18:30:00-05:00",
+          "wib_label": "Jumat 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-01-09T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-18T11:30:00-05:00",
+          "wib_label": "Jumat 23:30 WIB",
           "status": "queued"
         }
       }
@@ -189,18 +189,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-12T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-18T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Peak)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-15T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-18T09:30:00-05:00",
+          "wib_label": "Jumat 21:30 WIB (Jumu'ah Peak)",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-01-16T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-18T18:30:00-05:00",
+          "wib_label": "Sabtu 06:30 WIB",
           "status": "queued"
         }
       }
@@ -217,18 +217,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-19T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-19T18:30:00-05:00",
+          "wib_label": "Minggu 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-22T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-19T18:30:00-05:00",
+          "wib_label": "Minggu 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-01-23T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-20T11:30:00-05:00",
+          "wib_label": "Minggu 23:30 WIB",
           "status": "queued"
         }
       }
@@ -245,18 +245,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-26T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-20T18:30:00-05:00",
+          "wib_label": "Senin 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-29T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-20T18:30:00-05:00",
+          "wib_label": "Senin 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-01-30T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-21T11:30:00-05:00",
+          "wib_label": "Senin 23:30 WIB",
           "status": "queued"
         }
       }
@@ -273,18 +273,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-02-02T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2026-12-21T18:30:00-05:00",
+          "wib_label": "Selasa 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-02-05T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-21T18:30:00-05:00",
+          "wib_label": "Selasa 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-02-06T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-22T11:30:00-05:00",
+          "wib_label": "Selasa 23:30 WIB",
           "status": "queued"
         }
       }
@@ -301,18 +301,18 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-02-09T18:30:00-05:00",
+          "publish_at_ny": "2026-12-22T18:30:00-05:00",
           "wib_label": "Rabu 06:30 WIB",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-02-12T09:30:00-05:00",
-          "wib_label": "Jumat 21:30 WIB (Jumu'ah Special)",
+          "publish_at_ny": "2026-12-22T18:30:00-05:00",
+          "wib_label": "Rabu 06:30 WIB",
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2027-02-13T11:00:00-05:00",
-          "wib_label": "Sabtu 23:00 WIB",
+          "publish_at_ny": "2026-12-23T11:30:00-05:00",
+          "wib_label": "Rabu 23:30 WIB",
           "status": "queued"
         }
       }
