@@ -57,6 +57,21 @@ def _get_promo_first_comment(meta: dict, section: str) -> str:
     )
 
 
+def _fetch_permalink(media_id: str, access_token: str) -> str | None:
+    import requests
+    try:
+        r = requests.get(
+            f"{GRAPH_API_BASE}/{media_id}",
+            params={"fields": "permalink", "access_token": access_token},
+            timeout=20,
+        )
+        if r.status_code == 200:
+            return r.json().get("permalink")
+    except Exception:
+        pass
+    return None
+
+
 def publish_instagram_reel(meta: dict, video_url: str, dry_run: bool = False) -> dict:
     caption = meta["instagram_reels"]["caption"]
     first_comment = _get_promo_first_comment(meta, "instagram_reels")
@@ -99,11 +114,13 @@ def publish_instagram_reel(meta: dict, video_url: str, dry_run: bool = False) ->
     )
     pub_resp.raise_for_status()
     media_id = pub_resp.json()["id"]
+    permalink = _fetch_permalink(media_id, access_token)
 
     result = {
         "platform": "instagram_reels",
         "media_id": media_id,
         "creation_id": creation_id,
+        "url": permalink or "https://www.instagram.com/ummuclam/reels/",
     }
     if first_comment:
         try:
@@ -151,11 +168,13 @@ def publish_instagram_feed_post(meta: dict, image_url: str, dry_run: bool = Fals
     )
     pub_resp.raise_for_status()
     media_id = pub_resp.json()["id"]
+    permalink = _fetch_permalink(media_id, access_token)
 
     result = {
         "platform": "instagram_post",
         "media_id": media_id,
         "creation_id": creation_id,
+        "url": permalink or "https://www.instagram.com/ummuclam/",
     }
     if first_comment:
         try:
