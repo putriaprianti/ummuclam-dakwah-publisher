@@ -375,6 +375,83 @@ def analyze_view_fluctuations(records: list[dict]) -> list[str]:
     return notes
 
 
+def evaluate_phase2_microloop_readiness(
+    schedule: dict,
+    records: list[dict],
+    avg_ret: float,
+    top_rec: dict,
+    now_ny: datetime,
+) -> tuple[bool, list[str]]:
+    """Check if channel met Phase 2 criteria (>=14 days daily cadence + >=10 published eps + >=70% avg retention)
+    and warn when queued episode stock is running low."""
+    pub_dates: list[datetime] = []
+    pub_ep_nums: set[int] = set()
+    queued_ep_nums: set[int] = set()
+
+    for ep in schedule.get("episodes", []):
+        ep_num = ep.get("episode")
+        slots = ep.get("slots", {})
+        has_pub_video = False
+        has_queued_video = False
+        for plat in ("youtube_shorts", "instagram_reels"):
+            s = slots.get(plat, {})
+            if s.get("status") == "published":
+                has_pub_video = True
+                ts = s.get("published_at_ny") or s.get("publish_at_ny")
+                if ts:
+                    try:
+                        pub_dates.append(datetime.fromisoformat(ts))
+                    except Exception:
+                        pass
+            elif s.get("status") == "queued":
+                has_queued_video = True
+        if has_pub_video and ep_num is not None:
+            pub_ep_nums.add(ep_num)
+        if has_queued_video and ep_num is not None:
+            queued_ep_nums.add(ep_num)
+
+    days_live = max(0, (now_ny - min(pub_dates)).days) if pub_dates else 0
+    pub_count = len(pub_ep_nums)
+    queued_count = len(queued_ep_nums)
+    total_views = sum(r.get("views", 0) for r in records)
+
+    # Ready when >=14 days running, >=10 episodes published, and retention >=70% (or strong views if retention API lags)
+    ret_ready = (avg_ret >= 70.0) or (avg_ret == 0.0 and total_views >= 3000)
+    is_ready = (days_live >= 14) and (pub_count >= 10) and ret_ready
+
+    lines: list[str] = []
+    if is_ready:
+        lines.append(
+            f"🚨 SIAP NAIK FASE 2 — Waktunya aktifkan Batch Micro-Loop (18–25 detik seamless loop, 3–4x/minggu)!"
+        )
+        lines.append(
+            f"Syarat terpenuhi: Hari ke-{days_live} · {pub_count} episode tayang · Avg Retensi {avg_ret}% (target ≥70%)."
+        )
+        lines.append(
+            f"Rekomendasi batch: pakai gaya pemenang '{top_rec.get('visual_format')}' & turunkan 1 ayat + 1 kalimat pendek dari topik '{top_rec.get('slug')}'."
+        )
+    else:
+        need = []
+        if days_live < 14:
+            need.append(f"Hari ke-{days_live}/14")
+        if pub_count < 10:
+            need.append(f"{pub_count}/10 episode tayang")
+        if not ret_ready:
+            need.append(f"Avg Retensi {avg_ret}% (target ≥70%)")
+        lines.append(
+            f"Belum masuk Fase 2 Micro-Loop ({' · '.join(need)}). Pertahankan ritme 1 video/hari dulu."
+        )
+
+    if queued_count <= 3:
+        lines.append(
+            f"⚠️ Sisa stok antrean tinggal {queued_count} episode — waktunya buka Antigravity untuk produksi batch berikutnya!"
+        )
+    else:
+        lines.append(f"Stok antrean terjadwal masih aman: {queued_count} episode menunggu tayang.")
+
+    return is_ready, lines
+
+
 def main():
     parser = argparse.ArgumentParser(description="Ummuclam YT & IG Analytics Monitor + Telegram Reporter")
     parser.add_argument("--dry-run", action="store_true", help="Run with realistic sample data & print Telegram report")
@@ -417,6 +494,9 @@ def main():
     top_diag = diagnose_retention(top_rec)
     fluct_notes = analyze_view_fluctuations(records)
     expansion_ideas = generate_content_expansion(top_rec)
+    phase2_ready, phase2_lines = evaluate_phase2_microloop_readiness(
+        schedule, records, avg_ret, top_rec, now_ny
+    )
 
     # Save Markdown growth report into repo
     md_lines = [
@@ -446,6 +526,9 @@ def main():
     md_lines += ["", "## 4. Cara Mengembangkan Konten dari Video Terlaris"]
     for idea in expansion_ideas:
         md_lines.append(f"- {idea}")
+    md_lines += ["", "## 5. Status Fase 2 (Micro-Loop 18–25s) & Stok Antrean"]
+    for p2 in phase2_lines:
+        md_lines.append(f"- {p2}")
 
     if not args.dry_run:
         REPORT_MD_PATH.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
@@ -456,12 +539,14 @@ def main():
                 "total_saves": total_saves,
                 "avg_retention_pct": avg_ret,
                 "top_slug": top_rec["slug"],
+                "phase2_microloop_ready": phase2_ready,
                 "records": records,
             }
         )
         HISTORY_PATH.write_text(json.dumps(history[-52:], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # Send concise structured report to Telegram
+    phase2_hdr = "🚨 FASE 2 MICRO-LOOP SIAP!" if phase2_ready else "🧭 Status Fase 2 (Micro-Loop) & Stok:"
     tg_msg = (
         f"<b>📊 LAPORAN PERKEMBANGAN YT & IG — @ummuclam</b>\n"
         f"<i>{now_ny.strftime('%d %b %Y · %H:%M EST')}</i>\n\n"
@@ -477,6 +562,8 @@ def main():
         + "\n".join(f"  - {r}" for r in weak_diag)
         + "\n\n<b>🚀 Ide Pengembangan dari Konten Terlaris:</b>\n"
         + "\n".join(f"• {idea}" for idea in expansion_ideas)
+        + f"\n\n<b>{phase2_hdr}</b>\n"
+        + "\n".join(f"• {p2}" for p2 in phase2_lines)
     )
     send_telegram_message(tg_msg, dry_run=args.dry_run)
 
