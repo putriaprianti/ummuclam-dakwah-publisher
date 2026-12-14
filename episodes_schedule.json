@@ -43,8 +43,8 @@
             "url": "https://youtube.com/shorts/qExxlO0ipgU",
             "title": "When your du'a feels unanswered (Surah Ad-Duha 93:1-3)",
             "publishAt": null,
-            "thumbnail_warning": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=qExxlO0ipgU&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]\">",
-            "first_comment_posted": true
+            "first_comment_posted": true,
+            "thumbnail_uploaded": true
           }
         },
         "instagram_post": {
@@ -97,8 +97,8 @@
             "url": "https://youtube.com/shorts/jpU8vYv2iI8",
             "title": "If you feel too far from Allah to pray again (39:53)",
             "publishAt": null,
-            "thumbnail_warning": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=jpU8vYv2iI8&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]\">",
-            "first_comment_posted": true
+            "first_comment_posted": true,
+            "thumbnail_uploaded": true
           }
         },
         "instagram_post": {
