@@ -142,5 +142,108 @@
         "retention_pct": 7.0
       }
     ]
+  },
+  {
+    "date_ny": "2026-12-14",
+    "total_views": 504,
+    "total_saves": 0,
+    "avg_retention_pct": 1.8,
+    "top_slug": "ep02_one_tiny_step",
+    "phase2_microloop_ready": false,
+    "records": [
+      {
+        "platform": "youtube_shorts",
+        "slug": "ep01_surah_ad_duha",
+        "title": "When your du'a feels unanswered (Surah Ad-Duha 93:1-3)",
+        "visual_format": "25d_cinematic_v3",
+        "video_id": "qExxlO0ipgU",
+        "url": "https://youtube.com/shorts/qExxlO0ipgU",
+        "views": 10,
+        "likes": 0,
+        "comments": 1,
+        "saves": 0,
+        "shares": 0,
+        "avg_watch_sec": 0.0,
+        "retention_pct": 0.0,
+        "subs_gained": 0
+      },
+      {
+        "platform": "youtube_shorts",
+        "slug": "ep02_one_tiny_step",
+        "title": "If you feel too far from Allah to pray again (39:53)",
+        "visual_format": "real_3d_lowpoly_explainer",
+        "video_id": "jpU8vYv2iI8",
+        "url": "https://youtube.com/shorts/jpU8vYv2iI8",
+        "views": 243,
+        "likes": 21,
+        "comments": 2,
+        "saves": 0,
+        "shares": 0,
+        "avg_watch_sec": 0.0,
+        "retention_pct": 0.0,
+        "subs_gained": 0
+      },
+      {
+        "platform": "youtube_shorts",
+        "slug": "ep12_fyp_allah_never_forgot",
+        "title": "Allah didn't ignore your du'a",
+        "visual_format": "fyp_v3_066_frosted_dawn_microloop",
+        "video_id": "UJ-rySAos50",
+        "url": "https://youtube.com/shorts/UJ-rySAos50",
+        "views": 0,
+        "likes": 0,
+        "comments": 1,
+        "saves": 0,
+        "shares": 0,
+        "avg_watch_sec": 0.0,
+        "retention_pct": 0.0,
+        "subs_gained": 0
+      },
+      {
+        "platform": "instagram_reels",
+        "slug": "ep01_surah_ad_duha",
+        "title": "When your du'a feels unanswered (Surah Ad-Duha 93:1-3)",
+        "visual_format": "25d_cinematic_v3",
+        "media_id": "18122293154102930",
+        "views": 35,
+        "reach": 31,
+        "likes": 0,
+        "comments": 1,
+        "saves": 0,
+        "shares": 0,
+        "avg_watch_sec": 3.0,
+        "retention_pct": 5.0
+      },
+      {
+        "platform": "instagram_reels",
+        "slug": "ep02_one_tiny_step",
+        "title": "If you feel too far from Allah to pray again (39:53)",
+        "visual_format": "real_3d_lowpoly_explainer",
+        "media_id": "18033001263424040",
+        "views": 216,
+        "reach": 203,
+        "likes": 11,
+        "comments": 1,
+        "saves": 0,
+        "shares": 0,
+        "avg_watch_sec": 2.3,
+        "retention_pct": 3.8
+      },
+      {
+        "platform": "instagram_reels",
+        "slug": "ep12_fyp_allah_never_forgot",
+        "title": "Allah didn't ignore your du'a",
+        "visual_format": "fyp_v3_066_frosted_dawn_microloop",
+        "media_id": "18122800759791551",
+        "views": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 1,
+        "saves": 0,
+        "shares": 0,
+        "avg_watch_sec": null,
+        "retention_pct": null
+      }
+    ]
   }
 ]
