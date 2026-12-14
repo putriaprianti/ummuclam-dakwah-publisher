@@ -76,7 +76,10 @@ KEYWORDS_CTA = {"peace", "ease", "alhamdulillah", "aamiin", "amin"}
 
 def is_spam(text: str) -> bool:
     low = text.lower().strip()
-    if len(low) < 2:
+    if not low:
+        return True
+    # Allow single-character warm emojis (❤️, 🤲, 🔥, etc.), only reject single ASCII punctuation/letters
+    if len(low) < 2 and low.isascii():
         return True
     return any(re.search(pat, low) for pat in SPAM_PATTERNS)
 
@@ -415,6 +418,7 @@ def _discover_facebook_page(ig_user: str, token: str):
         )
         if r.ok:
             pages = r.json().get("data", [])
+            print(f"[Engage FB] /me/accounts found {len(pages)} page(s): {[p.get('name') + ':' + p.get('id', '') for p in pages]}")
             matched = None
             for p in pages:
                 if explicit_pid and p.get("id") == explicit_pid:
@@ -463,16 +467,17 @@ def engage_facebook_comments(state: dict, max_replies: int, dry_run: bool) -> li
         print("[Engage FB] No accessible Facebook Page found via current token (check pages_show_list / pages_read_engagement / pages_manage_engagement).")
         return []
 
-    print(f"[Engage FB] Scanning Facebook Page '{page_name}' (ID: {page_id}) for Reels, Videos & Posts comments...")
+    print(f"[Engage FB] Scanning Facebook Page '{page_name}' (ID: {page_id}) for Reels, Videos, Posts & Feed comments...")
     replied_set = set(state.get("facebook", []))
     actions = []
 
-    # Collect recent Facebook Page objects: Reels (cross-posted from IG!), Videos, and Published Posts
+    # Collect recent Facebook Page objects: Reels (cross-posted from IG!), Videos, Feed, and Published Posts
     objects: list[tuple[str, str, str]] = []
     seen_objs: set[str] = set()
     endpoints = [
         ("facebook_reels", f"{GRAPH_API_BASE}/{page_id}/video_reels", {"fields": "id,description", "limit": 15}),
         ("facebook_video", f"{GRAPH_API_BASE}/{page_id}/videos", {"fields": "id,description,title", "limit": 15}),
+        ("facebook_feed", f"{GRAPH_API_BASE}/{page_id}/feed", {"fields": "id,message,story", "limit": 15}),
         ("facebook_post", f"{GRAPH_API_BASE}/{page_id}/published_posts", {"fields": "id,message", "limit": 15}),
     ]
     for label, url, params in endpoints:
@@ -485,12 +490,13 @@ def engage_facebook_comments(state: dict, max_replies: int, dry_run: bool) -> li
                 oid = item.get("id")
                 if oid and oid not in seen_objs:
                     seen_objs.add(oid)
-                    title = (item.get("title") or item.get("description") or item.get("message") or "Ummuclam reminder").splitlines()[0][:80]
+                    title = (item.get("title") or item.get("description") or item.get("message") or item.get("story") or "Ummuclam reminder").splitlines()[0][:80]
                     objects.append((oid, label, title))
         except Exception as exc:
             print(f"[Engage FB] {label} list error: {exc}")
 
     print(f"[Engage FB] Found {len(objects)} recent FB objects to inspect.")
+    total_seen = 0
     for oid, label, title in objects:
         if len(actions) >= max_replies:
             break
@@ -504,6 +510,7 @@ def engage_facebook_comments(state: dict, max_replies: int, dry_run: bool) -> li
                 print(f"[Engage FB] Skip comments on {oid} ({label}) HTTP {cr.status_code}: {cr.text[:180]}")
                 continue
             comments = cr.json().get("data", [])
+            total_seen += len(comments)
         except Exception as exc:
             print(f"[Engage FB] Skip {oid}: {exc}")
             continue
@@ -550,6 +557,7 @@ def engage_facebook_comments(state: dict, max_replies: int, dry_run: bool) -> li
                     "reply": reply_text,
                 }
             )
+    print(f"[Engage FB] Inspected {total_seen} FB comments total; sent {len(actions)} new replies.")
     return actions
 
 
