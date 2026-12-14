@@ -148,24 +148,42 @@ def fetch_instagram_metrics(schedule: dict) -> list[dict]:
             continue
 
         meta = json.loads((ROOT / ep["metadata_path"]).read_text(encoding="utf-8"))
-        try:
-            r = requests.get(
-                f"{GRAPH_API_BASE}/{media_id}/insights",
-                params={
-                    "metric": "plays,reach,likes,comments,saved,shares,ig_reels_avg_watch_time",
-                    "access_token": token,
-                },
-                timeout=30,
-            )
-            r.raise_for_status()
-            m = {x["name"]: x["values"][0]["value"] for x in r.json().get("data", []) if x.get("values")}
-        except Exception as exc:
-            print(f"[Analytics] IG Insights warning for {media_id}: {exc}")
-            m = {}
+        m = {}
+        for metric_set in (
+            "views,reach,likes,comments,saved,shares,ig_reels_avg_watch_time",
+            "views,reach,saved,shares",
+        ):
+            try:
+                r = requests.get(
+                    f"{GRAPH_API_BASE}/{media_id}/insights",
+                    params={"metric": metric_set, "access_token": token},
+                    timeout=30,
+                )
+                if r.status_code == 200:
+                    m = {x["name"]: x["values"][0]["value"] for x in r.json().get("data", []) if x.get("values")}
+                    break
+                else:
+                    print(f"[Analytics] IG Insights ({metric_set}) HTTP {r.status_code} for {media_id}: {r.text[:180]}")
+            except Exception as exc:
+                print(f"[Analytics] IG Insights warning for {media_id}: {exc}")
+
+        if "likes" not in m or "comments" not in m:
+            try:
+                rn = requests.get(
+                    f"{GRAPH_API_BASE}/{media_id}",
+                    params={"fields": "like_count,comments_count", "access_token": token},
+                    timeout=20,
+                )
+                if rn.status_code == 200:
+                    nd = rn.json()
+                    m.setdefault("likes", nd.get("like_count", 0))
+                    m.setdefault("comments", nd.get("comments_count", 0))
+            except Exception:
+                pass
 
         avg_ms = m.get("ig_reels_avg_watch_time")
         avg_sec = round(float(avg_ms) / 1000.0, 1) if avg_ms else None
-        views = int(m.get("plays", m.get("reach", 0)))
+        views = int(m.get("views", m.get("plays", m.get("reach", 0))))
         # Estimate retention assuming ~60s baseline if duration unknown
         est_ret = round(min(100.0, (avg_sec / 60.0) * 100.0), 1) if avg_sec else None
 
@@ -246,7 +264,7 @@ def diagnose_retention(rec: dict) -> list[str]:
     save_rate = (rec.get("saves", 0) / views) * 100.0
     comment_rate = (rec.get("comments", 0) / views) * 100.0
 
-    if ret is not None:
+    if ret is not None and not (ret == 0.0 and (avg_s is None or avg_s == 0.0)):
         if ret < 45.0:
             reasons.append(
                 f"Retensi rendah ({ret}% / rata-rata {avg_s}s): 3 detik pertama belum cukup memancing rasa penasaran (perkuat Open-Loop hook & gerakkan visual 3D sejak detik 0.5)."
@@ -260,7 +278,7 @@ def diagnose_retention(rec: dict) -> list[str]:
                 f"Retensi kuat ({ret}% / {avg_s}s): tempo Formula Hybrid pelan-hangat & struktur langkah praktis berhasil menahan penonton sampai akhir!"
             )
     else:
-        reasons.append("Data durasi tonton belum tersedia dari API (tunggu 24-48 jam setelah tayang).")
+        reasons.append("Data durasi tonton (retention) belum keluar dari YouTube/IG Analytics (normalnya tertunda 24–48 jam setelah upload).")
 
     if rec["platform"] == "instagram_reels" and save_rate < 2.0 and views >= 200:
         reasons.append(
