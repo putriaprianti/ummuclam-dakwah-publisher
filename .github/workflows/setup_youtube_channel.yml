@@ -2,6 +2,18 @@ name: Setup YouTube Channel Branding & Playlists (@ummuclam)
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: backfill_thumbnails or full_setup"
+        required: false
+        default: "backfill_thumbnails"
+        type: choice
+        options:
+          - backfill_thumbnails
+          - full_setup
+
+permissions:
+  contents: write
 
 jobs:
   setup-youtube:
@@ -18,11 +30,26 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Configure YouTube Channel Description, Keywords, Country US, Banner & Playlists
+      - name: Run YouTube Setup or Thumbnail Backfill
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 scripts/setup_youtube_channel.py
+        run: |
+          if [ "${{ inputs.mode }}" = "full_setup" ]; then
+            python3 scripts/setup_youtube_channel.py
+          else
+            python3 scripts/publish_youtube.py --backfill-thumbnails
+          fi
+
+      - name: Commit updated schedule state
+        run: |
+          if [ -n "$(git status --porcelain episodes_schedule.json 2>/dev/null)" ]; then
+            git config user.name "ummuclam-bot"
+            git config user.email "ummuclam-bot@users.noreply.github.com"
+            git add episodes_schedule.json
+            git commit -m "chore(youtube): mark backfilled custom thumbnails as uploaded [skip ci]"
+            git push
+          fi

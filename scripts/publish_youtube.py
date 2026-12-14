@@ -121,12 +121,10 @@ def publish_youtube_short(
             "publishAt": publish_at_iso,
         }
 
-        # Upload custom thumbnail if available
+        # Upload custom thumbnail if available (2MB-safe with auto-JPEG fallback)
         if thumbnail_url:
             try:
-                thumb_path = _download_file(thumbnail_url, tmp / "thumb.png")
-                thumb_media = MediaFileUpload(str(thumb_path), mimetype="image/png")
-                youtube.thumbnails().set(videoId=video_id, media_body=thumb_media).execute()
+                _upload_thumbnail_safe(youtube, video_id, thumbnail_url, tmp)
                 result["thumbnail_uploaded"] = True
             except Exception as exc:
                 result["thumbnail_warning"] = str(exc)
@@ -149,3 +147,87 @@ def publish_youtube_short(
                 result["comment_warning"] = str(exc)
 
         return result
+
+
+def _upload_thumbnail_safe(youtube, video_id: str, thumbnail_url: str, tmp_dir: Path) -> None:
+    from googleapiclient.http import MediaFileUpload
+
+    thumb_path = _download_file(thumbnail_url, tmp_dir / f"thumb_{video_id}.png")
+    mime = "image/png"
+    head = thumb_path.read_bytes()[:4]
+    if head[:2] == b"\xff\xd8":
+        mime = "image/jpeg"
+
+    # YouTube thumbnails.set strictly enforces <= 2 MB (2,097,152 bytes)
+    if thumb_path.stat().st_size > 1_900_000:
+        try:
+            from PIL import Image
+            jpg_path = tmp_dir / f"thumb_{video_id}.jpg"
+            Image.open(thumb_path).convert("RGB").save(jpg_path, format="JPEG", quality=92, optimize=True)
+            thumb_path = jpg_path
+            mime = "image/jpeg"
+        except Exception:
+            pass
+
+    thumb_media = MediaFileUpload(str(thumb_path), mimetype=mime)
+    youtube.thumbnails().set(videoId=video_id, media_body=thumb_media).execute()
+
+
+def backfill_missing_thumbnails() -> int:
+    import json
+    from notify_telegram import send_telegram_message
+
+    root = Path(__file__).resolve().parent.parent
+    sched_path = root / "episodes_schedule.json"
+    schedule = json.loads(sched_path.read_text(encoding="utf-8"))
+    youtube = get_youtube_client()
+    updated = []
+    errors = []
+
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+        for item in schedule.get("episodes", []):
+            slot = item.get("slots", {}).get("youtube_shorts", {})
+            if slot.get("status") != "published":
+                continue
+            pr = slot.get("publish_result") or {}
+            vid = pr.get("video_id")
+            if not vid or pr.get("thumbnail_uploaded"):
+                continue
+
+            meta = json.loads((root / item["metadata_path"]).read_text(encoding="utf-8"))
+            thumb_id = (meta.get("drive_files") or {}).get("thumbnail_9x16_id")
+            if not thumb_id:
+                continue
+            thumb_url = f"https://drive.usercontent.google.com/download?id={thumb_id}&export=download&confirm=t"
+            try:
+                _upload_thumbnail_safe(youtube, vid, thumb_url, tmp)
+                pr["thumbnail_uploaded"] = True
+                pr.pop("thumbnail_warning", None)
+                updated.append(f"• {item['slug']} (<code>{vid}</code>) — https://youtube.com/shorts/{vid}")
+                print(f"[YT Thumb Backfill] OK: {item['slug']} ({vid})")
+            except Exception as exc:
+                errors.append(f"• {item['slug']} ({vid}): {exc}")
+                print(f"[YT Thumb Backfill] FAIL: {item['slug']} ({vid}): {exc}")
+
+    if updated:
+        sched_path.write_text(json.dumps(schedule, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        msg = (
+            "<b>🖼️ CUSTOM THUMBNAIL YOUTUBE BERHASIL DIPASANG (@ummuclam)</b>\n\n"
+            + "\n".join(updated)
+            + "\n\n<i>Mulai Ep 03 dan seterusnya, custom thumbnail otomatis terpasang saat publish!</i>"
+        )
+        send_telegram_message(msg)
+    if errors:
+        raise SystemExit("Thumbnail backfill errors:\n" + "\n".join(errors))
+    return len(updated)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--backfill-thumbnails", action="store_true")
+    args = parser.parse_args()
+    if args.backfill_thumbnails:
+        n = backfill_missing_thumbnails()
+        print(f"Backfilled {n} YouTube thumbnail(s).")
