@@ -50,7 +50,15 @@
         "instagram_post": {
           "publish_at_ny": "2026-12-13T11:30:00-05:00",
           "wib_label": "Minggu 23:30 WIB",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-13T20:46:50.462980-05:00",
+          "publish_result": {
+            "platform": "instagram_post",
+            "media_id": "18135798266479854",
+            "creation_id": "18177266707426747",
+            "url": "https://www.instagram.com/p/Dg6To7ojERy/",
+            "first_comment_id": "18129000790939976"
+          }
         }
       }
     },
@@ -68,12 +76,30 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-13T18:30:00-05:00",
           "wib_label": "Senin 06:30 WIB",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-13T20:46:50.462980-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18033001263424040",
+            "creation_id": "18177266764426747",
+            "url": "https://www.instagram.com/reel/Dg6TsH3SbWE/",
+            "first_comment_id": "18084430562751068"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-13T18:30:00-05:00",
           "wib_label": "Senin 06:30 WIB",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-13T20:46:50.462980-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "jpU8vYv2iI8",
+            "url": "https://youtube.com/shorts/jpU8vYv2iI8",
+            "title": "If you feel too far from Allah to pray again (39:53)",
+            "publishAt": null,
+            "thumbnail_warning": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=jpU8vYv2iI8&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]\">",
+            "first_comment_posted": true
+          }
         },
         "instagram_post": {
           "publish_at_ny": "2026-12-14T11:30:00-05:00",
