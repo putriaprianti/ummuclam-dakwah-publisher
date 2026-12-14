@@ -373,12 +373,30 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-14T12:00:00-05:00",
           "wib_label": "Selasa 15 Des 00:00 WIB (FYP Breaker Test #1)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-14T12:13:49.758607-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18122800759791551",
+            "creation_id": "18177510676426747",
+            "url": "https://www.instagram.com/reel/Dg79vuhh21o/",
+            "first_comment_id": "18123182240000511"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-14T12:00:00-05:00",
           "wib_label": "Selasa 15 Des 00:00 WIB (FYP Breaker Test #1)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-14T12:13:49.758607-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "UJ-rySAos50",
+            "url": "https://youtube.com/shorts/UJ-rySAos50",
+            "title": "Allah didn't ignore your du'a",
+            "publishAt": null,
+            "thumbnail_uploaded": true,
+            "first_comment_posted": true
+          }
         }
       }
     },
