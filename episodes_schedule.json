@@ -102,8 +102,8 @@
           }
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-14T11:30:00-05:00",
-          "wib_label": "Senin 23:30 WIB",
+          "publish_at_ny": "2026-12-14T06:00:00-05:00",
+          "wib_label": "Senin 18:00 WIB",
           "status": "queued"
         }
       }
@@ -158,8 +158,8 @@
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-16T11:30:00-05:00",
-          "wib_label": "Rabu 23:30 WIB",
+          "publish_at_ny": "2026-12-16T06:00:00-05:00",
+          "wib_label": "Rabu 18:00 WIB",
           "status": "queued"
         }
       }
@@ -214,8 +214,8 @@
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-18T11:30:00-05:00",
-          "wib_label": "Jumat 23:30 WIB",
+          "publish_at_ny": "2026-12-18T18:30:00-05:00",
+          "wib_label": "Sabtu 06:30 WIB",
           "status": "queued"
         }
       }
@@ -242,8 +242,8 @@
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-18T18:30:00-05:00",
-          "wib_label": "Sabtu 06:30 WIB",
+          "publish_at_ny": "2026-12-19T06:00:00-05:00",
+          "wib_label": "Sabtu 18:00 WIB",
           "status": "queued"
         }
       }
@@ -356,6 +356,72 @@
         "instagram_post": {
           "publish_at_ny": "2026-12-23T11:30:00-05:00",
           "wib_label": "Rabu 23:30 WIB",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 12,
+      "slug": "ep12_fyp_allah_never_forgot",
+      "release_tag": "ep12-fyp-ad-duha-dossari",
+      "metadata_path": "episodes/ep12_fyp_allah_never_forgot/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep12_fyp_allah_never_forgot_v3_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep12_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-14T12:00:00-05:00",
+          "wib_label": "Selasa 15 Des 00:00 WIB (FYP Breaker Test #1)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-14T12:00:00-05:00",
+          "wib_label": "Selasa 15 Des 00:00 WIB (FYP Breaker Test #1)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 13,
+      "slug": "ep13_fyp_four_word_dua",
+      "release_tag": "ep13-fyp-four-word-dua",
+      "metadata_path": "episodes/ep13_fyp_four_word_dua/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep13_fyp_four_word_dua_v3_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep13_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-16T12:00:00-05:00",
+          "wib_label": "Kamis 17 Des 00:00 WIB (FYP Breaker Test #2)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-16T12:00:00-05:00",
+          "wib_label": "Kamis 17 Des 00:00 WIB (FYP Breaker Test #2)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 14,
+      "slug": "ep14_fyp_heavy_chest_ease",
+      "release_tag": "ep14-fyp-heavy-chest-ease",
+      "metadata_path": "episodes/ep14_fyp_heavy_chest_ease/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep14_fyp_heavy_chest_ease_v3_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep14_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-19T12:00:00-05:00",
+          "wib_label": "Minggu 20 Des 00:00 WIB (FYP Breaker Test #3)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-19T12:00:00-05:00",
+          "wib_label": "Minggu 20 Des 00:00 WIB (FYP Breaker Test #3)",
           "status": "queued"
         }
       }
