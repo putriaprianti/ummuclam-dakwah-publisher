@@ -124,6 +124,7 @@ def publish_instagram_reel(meta: dict, video_url: str, dry_run: bool = False) ->
     }
     if first_comment:
         try:
+            time.sleep(25)
             cm = _post_ig_first_comment(media_id, first_comment, access_token)
             result["first_comment_id"] = cm.get("id")
         except Exception as exc:
@@ -178,6 +179,7 @@ def publish_instagram_feed_post(meta: dict, image_url: str, dry_run: bool = Fals
     }
     if first_comment:
         try:
+            time.sleep(25)
             cm = _post_ig_first_comment(media_id, first_comment, access_token)
             result["first_comment_id"] = cm.get("id")
         except Exception as exc:
