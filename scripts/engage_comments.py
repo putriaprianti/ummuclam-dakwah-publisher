@@ -209,8 +209,12 @@ def generate_adaptive_reply(comment_text: str, author: str, ep_title: str, dry_r
 
 def load_replied_state() -> dict:
     if STATE_PATH.exists():
-        return json.loads(STATE_PATH.read_text(encoding="utf-8"))
-    return {"youtube": [], "instagram": []}
+        data = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+        data.setdefault("youtube", [])
+        data.setdefault("instagram", [])
+        data.setdefault("facebook", [])
+        return data
+    return {"youtube": [], "instagram": [], "facebook": []}
 
 
 def save_replied_state(state: dict):
@@ -218,6 +222,7 @@ def save_replied_state(state: dict):
     # Keep last 2000 IDs per platform
     state["youtube"] = state.get("youtube", [])[-2000:]
     state["instagram"] = state.get("instagram", [])[-2000:]
+    state["facebook"] = state.get("facebook", [])[-2000:]
     STATE_PATH.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -306,67 +311,245 @@ def engage_instagram_comments(schedule: dict, state: dict, max_replies: int, dry
     replied_set = set(state.get("instagram", []))
     actions = []
 
+    # Collect scheduled media IDs + latest live media directly from IG account (catches manual/older posts too)
+    media_targets: list[tuple[str, str, str]] = []
+    seen_media: set[str] = set()
     for ep in schedule.get("episodes", []):
-        if len(actions) >= max_replies:
-            break
         meta = json.loads((ROOT / ep["metadata_path"]).read_text(encoding="utf-8"))
         title = meta["youtube_shorts"]["title"]
-
         for slot_name in ("instagram_reels", "instagram_post"):
-            media_id = ep.get("slots", {}).get(slot_name, {}).get("publish_result", {}).get("media_id")
-            if not media_id:
+            mid = ep.get("slots", {}).get(slot_name, {}).get("publish_result", {}).get("media_id")
+            if mid and mid not in seen_media:
+                seen_media.add(mid)
+                media_targets.append((mid, slot_name, title))
+
+    try:
+        mr = requests.get(
+            f"{GRAPH_API_BASE}/{ig_user}/media",
+            params={"fields": "id,caption,media_product_type", "limit": 15, "access_token": token},
+            timeout=30,
+        )
+        if mr.ok:
+            for m in mr.json().get("data", []):
+                mid = m.get("id")
+                if mid and mid not in seen_media:
+                    seen_media.add(mid)
+                    mtype = "instagram_reels" if m.get("media_product_type") == "REELS" else "instagram_post"
+                    cap = (m.get("caption") or "Ummuclam reminder").splitlines()[0][:80]
+                    media_targets.append((mid, mtype, cap))
+    except Exception as exc:
+        print(f"[Engage IG] Media list warning: {exc}")
+
+    for media_id, slot_name, title in media_targets:
+        if len(actions) >= max_replies:
+            break
+        try:
+            r = requests.get(
+                f"{GRAPH_API_BASE}/{media_id}/comments",
+                params={"fields": "id,text,username,replies{id,username}", "limit": 25, "access_token": token},
+                timeout=30,
+            )
+            r.raise_for_status()
+            comments = r.json().get("data", [])
+        except Exception as exc:
+            print(f"[Engage IG] Skip {media_id}: {exc}")
+            continue
+
+        for cm in comments:
+            if len(actions) >= max_replies:
+                break
+            cid = cm["id"]
+            if cid in replied_set:
                 continue
-            try:
-                r = requests.get(
-                    f"{GRAPH_API_BASE}/{media_id}/comments",
-                    params={"fields": "id,text,username,replies{id,username}", "limit": 25, "access_token": token},
+            username = cm.get("username", "friend")
+            if username.lower() == "ummuclam":
+                continue
+            existing_replies = cm.get("replies", {}).get("data", [])
+            if any(x.get("username", "").lower() == "ummuclam" for x in existing_replies):
+                replied_set.add(cid)
+                continue
+
+            text = cm.get("text", "")
+            if is_spam(text):
+                continue
+
+            reply_text, lang, tone = generate_adaptive_reply(text, username, title, dry_run=dry_run)
+            if not dry_run:
+                pr = requests.post(
+                    f"{GRAPH_API_BASE}/{cid}/replies",
+                    data={"message": reply_text, "access_token": token},
                     timeout=30,
                 )
-                r.raise_for_status()
-                comments = r.json().get("data", [])
-            except Exception as exc:
-                print(f"[Engage IG] Skip {media_id}: {exc}")
+                pr.raise_for_status()
+                state["instagram"].append(cid)
+                replied_set.add(cid)
+
+            actions.append(
+                {
+                    "platform": slot_name,
+                    "author": f"@{username}",
+                    "comment": text[:100],
+                    "lang": lang,
+                    "tone": tone,
+                    "reply": reply_text,
+                }
+            )
+    return actions
+
+
+def _discover_facebook_page(ig_user: str, token: str):
+    """Discover the linked Facebook Page ID and Page Access Token from IG_ACCESS_TOKEN (or optional FB_PAGE_ID)."""
+    import requests
+
+    explicit_pid = os.getenv("FB_PAGE_ID", "").strip()
+    explicit_tok = os.getenv("FB_PAGE_ACCESS_TOKEN", "").strip()
+    if explicit_pid and explicit_tok:
+        return explicit_pid, explicit_tok, "FB Page"
+
+    # Method 1: User token with /me/accounts (matches page linked to IG_USER_ID)
+    try:
+        r = requests.get(
+            f"{GRAPH_API_BASE}/me/accounts",
+            params={"fields": "id,name,access_token,instagram_business_account", "limit": 25, "access_token": token},
+            timeout=25,
+        )
+        if r.ok:
+            pages = r.json().get("data", [])
+            matched = None
+            for p in pages:
+                if explicit_pid and p.get("id") == explicit_pid:
+                    matched = p
+                    break
+                iba = (p.get("instagram_business_account") or {}).get("id")
+                if ig_user and iba == ig_user:
+                    matched = p
+                    break
+            if not matched and len(pages) == 1:
+                matched = pages[0]
+            if matched and matched.get("id") and matched.get("access_token"):
+                return matched["id"], matched["access_token"], matched.get("name", "FB Page")
+        else:
+            print(f"[Engage FB] /me/accounts returned HTTP {r.status_code}: {r.text[:220]}")
+    except Exception as exc:
+        print(f"[Engage FB] /me/accounts error: {exc}")
+
+    # Method 2: Token might already be a Facebook Page Access Token (check /me?fields=id,name,instagram_business_account)
+    try:
+        r2 = requests.get(
+            f"{GRAPH_API_BASE}/me",
+            params={"fields": "id,name,instagram_business_account", "access_token": token},
+            timeout=25,
+        )
+        if r2.ok:
+            me = r2.json()
+            if me.get("instagram_business_account") or explicit_pid:
+                return me["id"], token, me.get("name", "FB Page")
+    except Exception as exc:
+        print(f"[Engage FB] /me check error: {exc}")
+
+    return None, None, None
+
+
+def engage_facebook_comments(state: dict, max_replies: int, dry_run: bool) -> list[dict]:
+    ig_user = os.getenv("IG_USER_ID", "").strip()
+    token = os.getenv("IG_ACCESS_TOKEN", "").strip()
+    if not token:
+        return []
+
+    import requests
+
+    page_id, page_token, page_name = _discover_facebook_page(ig_user, token)
+    if not page_id or not page_token:
+        print("[Engage FB] No accessible Facebook Page found via current token (check pages_show_list / pages_read_engagement / pages_manage_engagement).")
+        return []
+
+    print(f"[Engage FB] Scanning Facebook Page '{page_name}' (ID: {page_id}) for Reels, Videos & Posts comments...")
+    replied_set = set(state.get("facebook", []))
+    actions = []
+
+    # Collect recent Facebook Page objects: Reels (cross-posted from IG!), Videos, and Published Posts
+    objects: list[tuple[str, str, str]] = []
+    seen_objs: set[str] = set()
+    endpoints = [
+        ("facebook_reels", f"{GRAPH_API_BASE}/{page_id}/video_reels", {"fields": "id,description", "limit": 15}),
+        ("facebook_video", f"{GRAPH_API_BASE}/{page_id}/videos", {"fields": "id,description,title", "limit": 15}),
+        ("facebook_post", f"{GRAPH_API_BASE}/{page_id}/published_posts", {"fields": "id,message", "limit": 15}),
+    ]
+    for label, url, params in endpoints:
+        try:
+            r = requests.get(url, params={**params, "access_token": page_token}, timeout=25)
+            if not r.ok:
+                print(f"[Engage FB] {label} list HTTP {r.status_code}: {r.text[:180]}")
+                continue
+            for item in r.json().get("data", []):
+                oid = item.get("id")
+                if oid and oid not in seen_objs:
+                    seen_objs.add(oid)
+                    title = (item.get("title") or item.get("description") or item.get("message") or "Ummuclam reminder").splitlines()[0][:80]
+                    objects.append((oid, label, title))
+        except Exception as exc:
+            print(f"[Engage FB] {label} list error: {exc}")
+
+    print(f"[Engage FB] Found {len(objects)} recent FB objects to inspect.")
+    for oid, label, title in objects:
+        if len(actions) >= max_replies:
+            break
+        try:
+            cr = requests.get(
+                f"{GRAPH_API_BASE}/{oid}/comments",
+                params={"fields": "id,message,from,comments{id,from}", "limit": 25, "access_token": page_token},
+                timeout=25,
+            )
+            if not cr.ok:
+                print(f"[Engage FB] Skip comments on {oid} ({label}) HTTP {cr.status_code}: {cr.text[:180]}")
+                continue
+            comments = cr.json().get("data", [])
+        except Exception as exc:
+            print(f"[Engage FB] Skip {oid}: {exc}")
+            continue
+
+        for cm in comments:
+            if len(actions) >= max_replies:
+                break
+            cid = cm.get("id")
+            if not cid or cid in replied_set:
+                continue
+            author_obj = cm.get("from") or {}
+            if author_obj.get("id") == page_id:
+                continue
+            existing_replies = (cm.get("comments") or {}).get("data", [])
+            if any((x.get("from") or {}).get("id") == page_id for x in existing_replies):
+                replied_set.add(cid)
                 continue
 
-            for cm in comments:
-                if len(actions) >= max_replies:
-                    break
-                cid = cm["id"]
-                if cid in replied_set:
-                    continue
-                username = cm.get("username", "friend")
-                if username.lower() == "ummuclam":
-                    continue
-                existing_replies = cm.get("replies", {}).get("data", [])
-                if any(x.get("username", "").lower() == "ummuclam" for x in existing_replies):
-                    replied_set.add(cid)
-                    continue
+            text = (cm.get("message") or "").strip()
+            author = author_obj.get("name") or "friend"
+            if is_spam(text):
+                continue
 
-                text = cm.get("text", "")
-                if is_spam(text):
-                    continue
-
-                reply_text, lang, tone = generate_adaptive_reply(text, username, title, dry_run=dry_run)
-                if not dry_run:
-                    pr = requests.post(
-                        f"{GRAPH_API_BASE}/{cid}/replies",
-                        data={"message": reply_text, "access_token": token},
-                        timeout=30,
-                    )
-                    pr.raise_for_status()
-                    state["instagram"].append(cid)
-                    replied_set.add(cid)
-
-                actions.append(
-                    {
-                        "platform": slot_name,
-                        "author": f"@{username}",
-                        "comment": text[:100],
-                        "lang": lang,
-                        "tone": tone,
-                        "reply": reply_text,
-                    }
+            reply_text, lang, tone = generate_adaptive_reply(text, author, title, dry_run=dry_run)
+            if not dry_run:
+                pr = requests.post(
+                    f"{GRAPH_API_BASE}/{cid}/comments",
+                    data={"message": reply_text, "access_token": page_token},
+                    timeout=30,
                 )
+                if not pr.ok:
+                    print(f"[Engage FB] Reply failed on {cid} HTTP {pr.status_code}: {pr.text[:220]}")
+                    continue
+                state["facebook"].append(cid)
+                replied_set.add(cid)
+
+            actions.append(
+                {
+                    "platform": label,
+                    "author": author,
+                    "comment": text[:100],
+                    "lang": lang,
+                    "tone": tone,
+                    "reply": reply_text,
+                }
+            )
     return actions
 
 
@@ -376,7 +559,7 @@ def run_dry_run_showcase() -> list[dict]:
         ("youtube", "Budi Santoso", "Assalamualaikum kak, masyaallah sangat bermanfaat pengingatnya, jazakallah khair"),
         ("instagram_reels", "@rafi_santuy", "Lanjutin bang, cocok nih buat bahan renungan sambil santuy"),
         ("youtube", "Jordan K.", "bro this hit diff fr no cap, needed this tonight"),
-        ("instagram_reels", "@aisha.m", "PEACE"),
+        ("facebook_reels", "Amina R.", "SubhanAllah needed this reminder today"),
     ]
     out = []
     for plat, author, text in samples:
@@ -411,7 +594,9 @@ def main():
         yt_acts = engage_youtube_comments(schedule, state, args.max_replies, dry_run=False)
         rem = max(0, args.max_replies - len(yt_acts))
         ig_acts = engage_instagram_comments(schedule, state, rem, dry_run=False) if rem > 0 else []
-        actions = yt_acts + ig_acts
+        rem = max(0, rem - len(ig_acts))
+        fb_acts = engage_facebook_comments(state, rem, dry_run=False) if rem > 0 else []
+        actions = yt_acts + ig_acts + fb_acts
         if actions:
             save_replied_state(state)
 

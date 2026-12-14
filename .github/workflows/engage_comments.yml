@@ -1,10 +1,10 @@
 name: Ummuclam Auto-Reply Public Comments (Adaptive Language & Tone)
 
 on:
-  # Runs every 3 hours to reply promptly to public comments on YouTube & Instagram
-  # matching each commenter's language and style (sopan / tongkrongan / gaul / santai).
+  # Runs every 2 hours (at off-peak minute :23) to reply promptly to public comments
+  # on YouTube, Instagram & linked Facebook Page matching each commenter's language and style.
   schedule:
-    - cron: "15 */3 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       max_replies:
