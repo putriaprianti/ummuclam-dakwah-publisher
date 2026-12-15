@@ -237,11 +237,115 @@ def backfill_missing_thumbnails() -> int:
     return len(updated)
 
 
+def replace_scheduled_youtube_video(slug: str) -> None:
+    """Delete an existing/blocked YouTube video for `slug` and re-upload cleanly from Drive with its schedule."""
+    import json
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from notify_telegram import send_telegram_message
+
+    root = Path(__file__).resolve().parent.parent
+    sched_path = root / "episodes_schedule.json"
+    schedule = json.loads(sched_path.read_text(encoding="utf-8"))
+    ny_tz = ZoneInfo("America/New_York")
+    now_ny = datetime.now(ny_tz)
+
+    target = next((e for e in schedule.get("episodes", []) if e.get("slug") == slug), None)
+    if not target:
+        raise SystemExit(f"Episode slug not found: {slug}")
+
+    slot = target.get("slots", {}).get("youtube_shorts")
+    if not slot:
+        raise SystemExit(f"No youtube_shorts slot for {slug}")
+
+    youtube = get_youtube_client()
+    old_vid = (slot.get("publish_result") or {}).get("video_id")
+    if old_vid:
+        try:
+            youtube.videos().delete(id=old_vid).execute()
+            print(f"[YT Replace] Deleted old/blocked YouTube video {old_vid} ({slug}).")
+        except Exception as exc:
+            print(f"[YT Replace] Warning deleting {old_vid}: {exc}")
+
+    meta = json.loads((root / target["metadata_path"]).read_text(encoding="utf-8"))
+    df = meta.get("drive_files") or {}
+    vid_id = df.get("video_9x16_id")
+    thumb_id = df.get("thumbnail_9x16_id")
+    video_url = f"https://drive.usercontent.google.com/download?id={vid_id}&export=download&confirm=t"
+    thumb_url = f"https://drive.usercontent.google.com/download?id={thumb_id}&export=download&confirm=t" if thumb_id else None
+
+    pub_iso = slot.get("publish_at_ny")
+    pub_dt = datetime.fromisoformat(pub_iso) if pub_iso else None
+    is_future = bool(pub_dt and pub_dt.astimezone(ny_tz) > now_ny)
+
+    res = publish_youtube_short(
+        meta=meta,
+        video_url=video_url,
+        thumbnail_url=thumb_url,
+        publish_at_iso=pub_iso if is_future else None,
+        dry_run=False,
+    )
+    slot["status"] = "scheduled" if is_future else "published"
+    slot["uploaded_at_ny"] = now_ny.isoformat()
+    if not is_future:
+        slot["published_at_ny"] = now_ny.isoformat()
+    slot["publish_result"] = res
+    slot.pop("last_error", None)
+    sched_path.write_text(json.dumps(schedule, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"[YT Replace] Uploaded clean replacement for {slug}: {json.dumps(res)}")
+
+    send_telegram_message(
+        f"<b>♻️ RE-UPLOAD YOUTUBE BERSIH (BEBAS HAK CIPTA) — @ummuclam</b>\n"
+        f"• <b>Episode:</b> <code>{slug}</code>\n"
+        f"• <b>Video lama dihapus:</b> <code>{old_vid or '-'}</code>\n"
+        f"• <b>Video baru:</b> {res.get('url')}\n"
+        f"• <b>Status:</b> <code>{slot['status']}</code> ({slot.get('wib_label', '')})"
+    )
+
+
+def audit_youtube_videos() -> None:
+    """Inspect uploadStatus, privacyStatus, licensedContent & rejectionReason across all uploaded YT videos."""
+    import json
+
+    root = Path(__file__).resolve().parent.parent
+    schedule = json.loads((root / "episodes_schedule.json").read_text(encoding="utf-8"))
+    vids = []
+    slug_by_vid = {}
+    for ep in schedule.get("episodes", []):
+        vid = (ep.get("slots", {}).get("youtube_shorts", {}).get("publish_result") or {}).get("video_id")
+        if vid:
+            vids.append(vid)
+            slug_by_vid[vid] = ep["slug"]
+    if not vids:
+        print("[YT Audit] No uploaded videos found.")
+        return
+
+    youtube = get_youtube_client()
+    resp = youtube.videos().list(part="snippet,status,contentDetails", id=",".join(vids)).execute()
+    print("=== YOUTUBE VIDEO STATUS & CONTENT-ID AUDIT ===")
+    for item in resp.get("items", []):
+        vid = item["id"]
+        st = item.get("status", {})
+        cd = item.get("contentDetails", {})
+        print(
+            f"  {slug_by_vid.get(vid, vid):30s} | id={vid} | dur={cd.get('duration')} | "
+            f"upload={st.get('uploadStatus')} | privacy={st.get('privacyStatus')} | "
+            f"publishAt={st.get('publishAt')} | licensed={cd.get('licensedContent')} | "
+            f"reject={st.get('rejectionReason')} | fail={st.get('failureReason')}"
+        )
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill-thumbnails", action="store_true")
+    parser.add_argument("--replace-yt-slug", default="")
+    parser.add_argument("--audit-yt-status", action="store_true")
     args = parser.parse_args()
     if args.backfill_thumbnails:
         n = backfill_missing_thumbnails()
         print(f"Backfilled {n} YouTube thumbnail(s).")
+    if args.replace_yt_slug:
+        replace_scheduled_youtube_video(args.replace_yt_slug)
+    if args.audit_yt_status:
+        audit_youtube_videos()
