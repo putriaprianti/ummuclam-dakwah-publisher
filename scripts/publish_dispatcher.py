@@ -74,6 +74,12 @@ def main():
     parser = argparse.ArgumentParser(description="Ummuclam USA Prime Time Auto-Publisher with Retry & Telegram")
     parser.add_argument("--episode", default="", help="Optional episode slug (e.g. ep04_two_minute_reset)")
     parser.add_argument("--platform", default="all", choices=["all", "youtube_shorts", "instagram_reels", "instagram_post"])
+    parser.add_argument(
+        "--preschedule-yt-limit",
+        type=int,
+        default=4,
+        help="Hybrid mode: pre-upload & natively schedule up to N future YouTube Shorts via publishAt (safe daily cap=5 total/24h)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Validate payload & schedule without calling live APIs")
     args = parser.parse_args()
 
@@ -82,9 +88,13 @@ def main():
     now_ny = datetime.now(NY_TZ)
     now_str = now_ny.strftime("%Y-%m-%d %H:%M EST")
     print(f"[Dispatcher] Current USA Eastern Time (America/New_York): {now_str}")
-    print(f"[Dispatcher] Repo={repo} | Episode={args.episode or 'AUTO_DUE'} | Platform={args.platform} | DryRun={args.dry_run}")
+    print(
+        f"[Dispatcher] Repo={repo} | Episode={args.episode or 'AUTO_DUE'} | "
+        f"Platform={args.platform} | PreScheduleYT={args.preschedule_yt_limit} | DryRun={args.dry_run}"
+    )
 
     IG_MIN_GAP_HOURS = 5.0
+    YT_MAX_UPLOADS_24H = 5  # ~1,700 units/upload -> safe under 10,000 units/day YouTube API quota
 
     def _latest_ig_publish_time(sched: dict) -> datetime | None:
         latest = None
@@ -100,12 +110,57 @@ def main():
                         pass
         return latest
 
+    def _yt_uploads_last_24h(sched: dict) -> int:
+        count = 0
+        for ep_item in sched.get("episodes", []):
+            st = ep_item.get("slots", {}).get("youtube_shorts", {})
+            ts = st.get("uploaded_at_ny") or st.get("published_at_ny")
+            if st.get("status") in ("published", "scheduled") and ts:
+                try:
+                    dt = datetime.fromisoformat(ts)
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=NY_TZ)
+                    if (now_ny - dt.astimezone(NY_TZ)).total_seconds() < 24 * 3600:
+                        count += 1
+                except Exception:
+                    pass
+        return count
+
     last_ig_pub = _latest_ig_publish_time(schedule)
     ig_published_this_run = False
+    yt_uploads_24h = _yt_uploads_last_24h(schedule)
 
     results = []
     failures = []
     changed = False
+
+    # Step 0: Finalize any YouTube Shorts that were natively pre-scheduled and have now gone live!
+    if not args.dry_run and all(os.getenv(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        from publish_youtube import get_youtube_client, post_youtube_first_comment
+        yt_client = None
+        for item in schedule["episodes"]:
+            yslot = item.get("slots", {}).get("youtube_shorts")
+            if not yslot or yslot.get("status") != "scheduled":
+                continue
+            if not is_due(yslot.get("publish_at_ny", ""), now_ny):
+                continue
+            res = yslot.get("publish_result", {})
+            vid = res.get("video_id")
+            meta = json.loads((ROOT / item["metadata_path"]).read_text(encoding="utf-8"))
+            pinned_text = meta.get("youtube_shorts", {}).get("pinned_comment")
+            if vid and pinned_text and not res.get("first_comment_posted"):
+                try:
+                    if yt_client is None:
+                        yt_client = get_youtube_client()
+                    post_youtube_first_comment(yt_client, vid, pinned_text)
+                    res["first_comment_posted"] = True
+                    res.pop("pending_first_comment", None)
+                    print(f" -> Finalized live YT scheduled video {item['slug']} ({vid}) + posted first comment.")
+                except Exception as exc:
+                    print(f" -> Live YT first-comment warning for {item['slug']} ({vid}): {exc}")
+            yslot["status"] = "published"
+            yslot["published_at_ny"] = now_ny.isoformat()
+            changed = True
 
     # Build prioritized due queue: Reels & Shorts first, IG Feed Posts second so Feed Posts never starve/throttle Reels!
     plat_priority = {"youtube_shorts": 0, "instagram_reels": 1, "instagram_post": 2}
@@ -121,7 +176,7 @@ def main():
         )
         for plat in platforms_to_check:
             slot = item["slots"].get(plat)
-            if not slot or slot.get("status") == "published":
+            if not slot or slot.get("status") in ("published", "scheduled"):
                 continue
             if not args.episode and not is_due(slot.get("publish_at_ny", ""), now_ny):
                 continue
@@ -200,10 +255,13 @@ def main():
             if plat in ("instagram_reels", "instagram_post"):
                 ig_published_this_run = True
                 last_ig_pub = now_ny
+            elif plat == "youtube_shorts":
+                yt_uploads_24h += 1
 
             if not args.dry_run:
                 slot["status"] = "published"
                 slot["published_at_ny"] = now_ny.isoformat()
+                slot["uploaded_at_ny"] = now_ny.isoformat()
                 slot["publish_result"] = res
                 slot.pop("last_error", None)
                 changed = True
@@ -226,6 +284,73 @@ def main():
                 slot["last_error"] = err_msg[:500]
                 slot["failed_at_ny"] = now_ny.isoformat()
                 changed = True
+
+    # Step 2 (HYBRID MODE): Pre-upload & natively schedule upcoming YouTube Shorts directly in YouTube Studio!
+    can_preschedule_yt = (
+        args.preschedule_yt_limit > 0
+        and not args.episode
+        and args.platform in ("all", "youtube_shorts")
+        and (args.dry_run or all(os.getenv(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")))
+    )
+    if can_preschedule_yt:
+        future_yt = []
+        for item in schedule["episodes"]:
+            slot = item.get("slots", {}).get("youtube_shorts")
+            if not slot or slot.get("status") != "queued":
+                continue
+            pub_iso = slot.get("publish_at_ny", "")
+            if pub_iso and not is_due(pub_iso, now_ny):
+                future_yt.append((datetime.fromisoformat(pub_iso), item, slot))
+        future_yt.sort(key=lambda x: x[0])
+
+        prescheduled_this_run = 0
+        for _, item, slot in future_yt:
+            if prescheduled_this_run >= args.preschedule_yt_limit or yt_uploads_24h >= YT_MAX_UPLOADS_24H:
+                print(
+                    f"[Dispatcher] YT pre-schedule cap reached "
+                    f"(this_run={prescheduled_this_run}/{args.preschedule_yt_limit}, last_24h={yt_uploads_24h}/{YT_MAX_UPLOADS_24H})."
+                )
+                break
+            slug = item["slug"]
+            meta = json.loads((ROOT / item["metadata_path"]).read_text(encoding="utf-8"))
+            tag = item["release_tag"]
+            assets = item["assets"]
+            df = meta.get("drive_files", {})
+            video_url = resolve_asset_url(repo, tag, assets.get("video_9x16"), df.get("video_9x16_id"), args.dry_run)
+            thumb_url = resolve_asset_url(repo, tag, assets.get("thumbnail_9x16"), df.get("thumbnail_9x16_id"), args.dry_run)
+            pub_iso = slot["publish_at_ny"]
+
+            print(f" -> [HYBRID YT STUDIO] Pre-scheduling {slug} for {pub_iso} ({slot.get('wib_label')})")
+
+            def _do_yt_sched(m=meta, vu=video_url, tu=thumb_url, pa=pub_iso):
+                return publish_youtube_short(m, vu, tu, publish_at_iso=pa, dry_run=args.dry_run)
+
+            try:
+                res, attempts_used = run_with_retry(_do_yt_sched, max_attempts=2, dry_run=args.dry_run)
+                print(f"    Scheduled in YT Studio (attempt {attempts_used}): {json.dumps(res)}")
+                results.append({"episode": slug, "platform": "youtube_shorts_scheduled", "result": res})
+                prescheduled_this_run += 1
+                yt_uploads_24h += 1
+                notify_publish_success(
+                    slug=slug,
+                    platform="youtube_shorts (SCHEDULED)",
+                    title_or_caption=f"{meta['youtube_shorts']['title']} [Tayang: {slot.get('wib_label')}]",
+                    live_url=res.get("url"),
+                    ny_time=now_str,
+                    dry_run=args.dry_run,
+                )
+                if not args.dry_run:
+                    slot["status"] = "scheduled"
+                    slot["uploaded_at_ny"] = now_ny.isoformat()
+                    slot["publish_result"] = res
+                    slot.pop("last_error", None)
+                    changed = True
+            except Exception as exc:
+                err_msg = str(exc)
+                print(f"    [HYBRID YT STUDIO] Pre-schedule failed for {slug}: {err_msg}")
+                if "quotaExceeded" in err_msg or "uploadLimitExceeded" in err_msg:
+                    print("    Stopping further YT pre-schedules until tomorrow's quota reset.")
+                    break
 
     if changed and not args.dry_run:
         SCHEDULE_PATH.write_text(json.dumps(schedule, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

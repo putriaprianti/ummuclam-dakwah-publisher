@@ -1,11 +1,15 @@
 name: Ummuclam Auto-Publish (USA Prime Time + Auto-Retry + Telegram)
 
 on:
-  # Polls at :05 and :35 every hour (off congested :00/:30 top-of-hour GitHub cron spikes).
-  # publish_dispatcher.py enforces exact America/New_York USA Prime Time (publish_at_ny)
-  # and exits cleanly in seconds when no episode slot is due yet.
+  # Hybrid Mode: targeted USA Prime Time slots only (6x/day instead of 48x/day) so GitHub Actions
+  # does NOT throttle our schedule! YouTube Shorts are pre-scheduled natively in YouTube Studio
+  # (100% exact to the second), while IG Reels/Posts fire cleanly at USA EST slots:
+  #   11:05 UTC = 06:05 EST (IG Morning Post) | 14:35 UTC = 09:35 EST (Friday Jumu'ah Peak)
+  #   16:35 UTC = 11:35 EST (IG Midday Post)  | 17:05 UTC = 12:05 EST (FYP Midday Peak)
+  #   23:35 UTC = 18:35 EST (Daily USA Prime) | 01:05 UTC = 20:05 EST (Evening Fallback)
   schedule:
-    - cron: "5,35 * * * *"
+    - cron: "5 11,17,1 * * *"
+    - cron: "35 14,16,23 * * *"
   workflow_dispatch:
     inputs:
       episode:
@@ -22,6 +26,10 @@ on:
           - youtube_shorts
           - instagram_reels
           - instagram_post
+      preschedule_yt_limit:
+        description: "Hybrid YT Studio: jumlah maksimal video YT mendatang yang langsung dijadwalkan natif hari ini"
+        required: false
+        default: "4"
       dry_run:
         description: "Test mode (cek judul, caption, tags, jadwal & format pesan Telegram tanpa publish live)"
         required: true
@@ -46,7 +54,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run USA Prime Time Auto-Publisher (3x Auto-Retry + Telegram)
+      - name: Run Hybrid Auto-Publisher (YT Native Schedule + IG USA Prime Time)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -57,7 +65,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          ARGS="--platform ${{ inputs.platform || 'all' }}"
+          ARGS="--platform ${{ inputs.platform || 'all' }} --preschedule-yt-limit ${{ inputs.preschedule_yt_limit || '4' }}"
           if [ -n "${{ inputs.episode }}" ]; then
             ARGS="$ARGS --episode ${{ inputs.episode }}"
           fi

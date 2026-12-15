@@ -63,12 +63,18 @@ def publish_youtube_short(
     tags = yt.get("tags", [])
     category_id = str(yt.get("category_id", "22"))  # 22 = People & Blogs
 
+    publish_at_utc = None
+    if publish_at_iso:
+        from datetime import datetime, timezone
+        dt = datetime.fromisoformat(publish_at_iso)
+        publish_at_utc = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     status_block = {
         "selfDeclaredMadeForKids": False,
-        "privacyStatus": "private" if publish_at_iso else "public",
+        "privacyStatus": "private" if publish_at_utc else "public",
     }
-    if publish_at_iso:
-        status_block["publishAt"] = publish_at_iso
+    if publish_at_utc:
+        status_block["publishAt"] = publish_at_utc
 
     body = {
         "snippet": {
@@ -89,7 +95,7 @@ def publish_youtube_short(
             "title": title,
             "tags_count": len(tags),
             "privacyStatus": status_block["privacyStatus"],
-            "publishAt": publish_at_iso,
+            "publishAt": publish_at_utc,
             "video_url": video_url,
             "thumbnail_url": thumbnail_url,
         }
@@ -118,7 +124,7 @@ def publish_youtube_short(
             "video_id": video_id,
             "url": f"https://youtube.com/shorts/{video_id}",
             "title": title,
-            "publishAt": publish_at_iso,
+            "publishAt": publish_at_utc,
         }
 
         # Upload custom thumbnail if available (2MB-safe with auto-JPEG fallback)
@@ -129,24 +135,32 @@ def publish_youtube_short(
             except Exception as exc:
                 result["thumbnail_warning"] = str(exc)
 
-        # Optional: post pinned comment prompt as first comment
+        # Post pinned comment immediately if public; defer for private scheduled videos until live
         pinned_text = yt.get("pinned_comment")
         if pinned_text:
-            try:
-                youtube.commentThreads().insert(
-                    part="snippet",
-                    body={
-                        "snippet": {
-                            "videoId": video_id,
-                            "topLevelComment": {"snippet": {"textOriginal": pinned_text}},
-                        }
-                    },
-                ).execute()
-                result["first_comment_posted"] = True
-            except Exception as exc:
-                result["comment_warning"] = str(exc)
+            if publish_at_utc:
+                result["first_comment_posted"] = False
+                result["pending_first_comment"] = True
+            else:
+                try:
+                    post_youtube_first_comment(youtube, video_id, pinned_text)
+                    result["first_comment_posted"] = True
+                except Exception as exc:
+                    result["comment_warning"] = str(exc)
 
         return result
+
+
+def post_youtube_first_comment(youtube, video_id: str, text: str) -> None:
+    youtube.commentThreads().insert(
+        part="snippet",
+        body={
+            "snippet": {
+                "videoId": video_id,
+                "topLevelComment": {"snippet": {"textOriginal": text}},
+            }
+        },
+    ).execute()
 
 
 def _upload_thumbnail_safe(youtube, video_id: str, thumbnail_url: str, tmp_dir: Path) -> None:

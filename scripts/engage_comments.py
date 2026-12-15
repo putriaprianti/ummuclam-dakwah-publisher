@@ -236,70 +236,151 @@ def engage_youtube_comments(schedule: dict, state: dict, max_replies: int, dry_r
     from publish_youtube import get_youtube_client
 
     yt = get_youtube_client()
-    # Identify our own channel ID so we never reply to our own first comment
     me = yt.channels().list(part="id", mine=True).execute()
     my_channel_id = me["items"][0]["id"] if me.get("items") else ""
 
     replied_set = set(state.get("youtube", []))
     actions = []
 
+    # Build video_id -> title map from schedule
+    vid_titles: dict[str, str] = {}
     for ep in schedule.get("episodes", []):
-        if len(actions) >= max_replies:
-            break
         res = ep.get("slots", {}).get("youtube_shorts", {}).get("publish_result", {})
         vid = res.get("video_id")
-        if not vid:
-            continue
-        meta = json.loads((ROOT / ep["metadata_path"]).read_text(encoding="utf-8"))
-        title = meta["youtube_shorts"]["title"]
+        if vid:
+            meta = json.loads((ROOT / ep["metadata_path"]).read_text(encoding="utf-8"))
+            vid_titles[vid] = meta["youtube_shorts"]["title"]
 
+    # Collect threads from BOTH allThreadsRelatedToChannelId (catches EVERY video!) AND per-video list
+    all_threads: dict[str, tuple[dict, str]] = {}
+    if my_channel_id:
+        try:
+            ch_threads = yt.commentThreads().list(
+                part="snippet,replies",
+                allThreadsRelatedToChannelId=my_channel_id,
+                maxResults=50,
+                order="time",
+            ).execute()
+            for th in ch_threads.get("items", []):
+                vid = th["snippet"].get("videoId", "")
+                all_threads[th["id"]] = (th, vid_titles.get(vid, "Ummuclam Islamic Reminder"))
+        except Exception as exc:
+            print(f"[Engage YT] Channel-wide scan warning: {exc}")
+
+    for vid, title in vid_titles.items():
         try:
             threads = yt.commentThreads().list(
-                part="snippet,replies", videoId=vid, maxResults=25, order="time"
+                part="snippet,replies", videoId=vid, maxResults=50, order="time"
             ).execute()
+            for th in threads.get("items", []):
+                all_threads.setdefault(th["id"], (th, title))
         except Exception as exc:
             print(f"[Engage YT] Skip {vid}: {exc}")
-            continue
 
-        for th in threads.get("items", []):
-            if len(actions) >= max_replies:
-                break
-            cid = th["id"]
-            if cid in replied_set:
-                continue
-            top = th["snippet"]["topLevelComment"]["snippet"]
-            if top.get("authorChannelId", {}).get("value") == my_channel_id:
-                continue
-            # Also skip if owner already replied in thread
-            existing_replies = th.get("replies", {}).get("comments", [])
-            if any(r["snippet"].get("authorChannelId", {}).get("value") == my_channel_id for r in existing_replies):
-                replied_set.add(cid)
-                continue
+    print(f"[Engage YT] Scanning {len(all_threads)} comment thread(s) across channel {my_channel_id}...")
+    inspected_viewer_msgs = 0
 
-            text = top.get("textOriginal", "")
-            author = top.get("authorDisplayName", "friend")
-            if is_spam(text):
-                continue
+    for cid, (th, title) in all_threads.items():
+        if len(actions) >= max_replies:
+            break
+        top = th["snippet"]["topLevelComment"]["snippet"]
+        top_author_id = top.get("authorChannelId", {}).get("value", "")
+        total_reply_count = int(th["snippet"].get("totalReplyCount", 0))
 
-            reply_text, lang, tone = generate_adaptive_reply(text, author, title, dry_run=dry_run)
-            if not dry_run:
-                yt.comments().insert(
-                    part="snippet",
-                    body={"snippet": {"parentId": cid, "textOriginal": reply_text}},
-                ).execute()
-                state["youtube"].append(cid)
-                replied_set.add(cid)
+        # Fetch full replies list if there are replies (avoids YouTube truncating replies at 5)
+        existing_replies = th.get("replies", {}).get("comments", [])
+        if total_reply_count > len(existing_replies):
+            try:
+                rl = yt.comments().list(part="snippet", parentId=cid, maxResults=50).execute()
+                existing_replies = rl.get("items", existing_replies)
+            except Exception:
+                pass
 
-            actions.append(
-                {
-                    "platform": "youtube",
-                    "author": author,
-                    "comment": text[:100],
-                    "lang": lang,
-                    "tone": tone,
-                    "reply": reply_text,
-                }
+        # Case A: Top-level comment is by a VIEWER (not us)
+        if top_author_id != my_channel_id:
+            inspected_viewer_msgs += 1
+            owner_already_replied = any(
+                r["snippet"].get("authorChannelId", {}).get("value") == my_channel_id
+                for r in existing_replies
             )
+            if cid not in replied_set and not owner_already_replied:
+                text = top.get("textOriginal", "")
+                author = top.get("authorDisplayName", "friend")
+                if not is_spam(text):
+                    reply_text, lang, tone = generate_adaptive_reply(text, author, title, dry_run=dry_run)
+                    if not dry_run:
+                        yt.comments().insert(
+                            part="snippet",
+                            body={"snippet": {"parentId": cid, "textOriginal": reply_text}},
+                        ).execute()
+                        state["youtube"].append(cid)
+                        replied_set.add(cid)
+                    actions.append(
+                        {
+                            "platform": "youtube",
+                            "author": author,
+                            "comment": text[:100],
+                            "lang": lang,
+                            "tone": tone,
+                            "reply": reply_text,
+                        }
+                    )
+                    continue
+            elif owner_already_replied and cid not in replied_set:
+                replied_set.add(cid)
+
+        # Case B: Viewer REPLIES inside ANY thread (especially replies under OUR OWN pinned first comment!)
+        # Sort chronologically and check if there are viewer replies after our last reply in this thread
+        if existing_replies:
+            sorted_replies = sorted(existing_replies, key=lambda r: r["snippet"].get("publishedAt", ""))
+            last_owner_idx = -1
+            for idx, r in enumerate(sorted_replies):
+                if r["snippet"].get("authorChannelId", {}).get("value") == my_channel_id:
+                    last_owner_idx = idx
+
+            for idx, r in enumerate(sorted_replies):
+                if len(actions) >= max_replies:
+                    break
+                rid = r["id"]
+                rs = r["snippet"]
+                if rs.get("authorChannelId", {}).get("value") == my_channel_id:
+                    continue
+                inspected_viewer_msgs += 1
+                # If owner already replied AFTER this viewer reply (on non-pinned threads), skip;
+                # on our own pinned comment thread, reply to each unique viewer reply once by reply ID!
+                if rid in replied_set:
+                    continue
+                if top_author_id != my_channel_id and idx < last_owner_idx:
+                    replied_set.add(rid)
+                    continue
+
+                text = rs.get("textOriginal", "")
+                author = rs.get("authorDisplayName", "friend")
+                if is_spam(text):
+                    continue
+
+                reply_text, lang, tone = generate_adaptive_reply(text, author, title, dry_run=dry_run)
+                tagged_reply = f"{author} {reply_text}" if author.startswith("@") else reply_text
+                if not dry_run:
+                    yt.comments().insert(
+                        part="snippet",
+                        body={"snippet": {"parentId": cid, "textOriginal": tagged_reply}},
+                    ).execute()
+                    state["youtube"].append(rid)
+                    replied_set.add(rid)
+
+                actions.append(
+                    {
+                        "platform": "youtube_reply",
+                        "author": author,
+                        "comment": text[:100],
+                        "lang": lang,
+                        "tone": tone,
+                        "reply": tagged_reply,
+                    }
+                )
+
+    print(f"[Engage YT] Inspected {inspected_viewer_msgs} viewer comment(s)/reply(s); sent {len(actions)} new replies.")
     return actions
 
 
