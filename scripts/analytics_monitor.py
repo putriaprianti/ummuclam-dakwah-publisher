@@ -64,7 +64,10 @@ def fetch_youtube_metrics(schedule: dict) -> list[dict]:
     yt_data, yt_analytics = _get_yt_clients()
     video_map = {}
     for ep in schedule.get("episodes", []):
-        res = ep.get("slots", {}).get("youtube_shorts", {}).get("publish_result", {})
+        yslot = ep.get("slots", {}).get("youtube_shorts", {})
+        if yslot.get("status") != "published":
+            continue
+        res = yslot.get("publish_result", {})
         vid = res.get("video_id")
         if vid:
             video_map[vid] = ep
@@ -496,14 +499,14 @@ def main():
     sorted_recs = sorted(records, key=lambda r: r.get("views", 0), reverse=True)
     top_rec = sorted_recs[0]
     weak_recs = sorted(
-        [r for r in records if r.get("retention_pct") is not None],
+        [r for r in records if (r.get("retention_pct") or 0) > 0],
         key=lambda r: r["retention_pct"],
     )
     lowest_ret_rec = weak_recs[0] if weak_recs else top_rec
 
     total_views = sum(r.get("views", 0) for r in records)
     total_saves = sum(r.get("saves", 0) for r in records)
-    ret_vals = [r["retention_pct"] for r in records if r.get("retention_pct") is not None]
+    ret_vals = [r["retention_pct"] for r in records if (r.get("retention_pct") or 0) > 0]
     avg_ret = round(sum(ret_vals) / len(ret_vals), 1) if ret_vals else 0.0
 
     history = load_history()
