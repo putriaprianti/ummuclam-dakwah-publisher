@@ -311,8 +311,8 @@
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-20T11:30:00-05:00",
-          "wib_label": "Minggu 23:30 WIB",
+          "publish_at_ny": "2026-12-20T06:00:00-05:00",
+          "wib_label": "Minggu 18:00 WIB",
           "status": "queued"
         }
       }
@@ -339,8 +339,8 @@
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-21T11:30:00-05:00",
-          "wib_label": "Senin 23:30 WIB",
+          "publish_at_ny": "2026-12-21T06:00:00-05:00",
+          "wib_label": "Senin 18:00 WIB",
           "status": "queued"
         }
       }
@@ -367,8 +367,8 @@
           "status": "queued"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-22T11:30:00-05:00",
-          "wib_label": "Selasa 23:30 WIB",
+          "publish_at_ny": "2026-12-22T06:00:00-05:00",
+          "wib_label": "Selasa 18:00 WIB",
           "status": "queued"
         }
       }
@@ -514,6 +514,72 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-17T12:00:00-05:00",
           "wib_label": "Jumat 18 Des 00:00 WIB (Day 1 of 30 · Real 3D Low-Poly V4)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 16,
+      "slug": "ep16_day02_silent_tears_heard",
+      "release_tag": "ep16-day02-lowpoly-v5",
+      "metadata_path": "episodes/ep16_day02_silent_tears_heard/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep16_day02_silent_tears_heard_lowpoly_v5_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep16_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-20T12:00:00-05:00",
+          "wib_label": "Senin 21 Des 00:00 WIB (Day 2 of 30 · Real 3D Low-Poly V5)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-20T12:00:00-05:00",
+          "wib_label": "Senin 21 Des 00:00 WIB (Day 2 of 30 · Real 3D Low-Poly V5)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 17,
+      "slug": "ep17_day03_when_plans_break",
+      "release_tag": "ep17-day03-lowpoly-v5",
+      "metadata_path": "episodes/ep17_day03_when_plans_break/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep17_day03_when_plans_break_lowpoly_v5_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep17_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-21T12:00:00-05:00",
+          "wib_label": "Selasa 22 Des 00:00 WIB (Day 3 of 30 · Real 3D Low-Poly V5)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-21T12:00:00-05:00",
+          "wib_label": "Selasa 22 Des 00:00 WIB (Day 3 of 30 · Real 3D Low-Poly V5)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 18,
+      "slug": "ep18_day04_never_too_late_return",
+      "release_tag": "ep18-day04-lowpoly-v5",
+      "metadata_path": "episodes/ep18_day04_never_too_late_return/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep18_day04_never_too_late_return_lowpoly_v5_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep18_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-22T12:00:00-05:00",
+          "wib_label": "Rabu 23 Des 00:00 WIB (Day 4 of 30 · Real 3D Low-Poly V5)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-22T12:00:00-05:00",
+          "wib_label": "Rabu 23 Des 00:00 WIB (Day 4 of 30 · Real 3D Low-Poly V5)",
           "status": "queued"
         }
       }
