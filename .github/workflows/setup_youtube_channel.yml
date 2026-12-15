@@ -12,6 +12,7 @@ on:
           - backfill_thumbnails
           - full_setup
           - replace_and_audit
+          - sync_scheduled_titles
       replace_slug:
         description: "Optional episode slug to delete & re-upload cleanly on YouTube (e.g. ep05_chest_feels_tight)"
         required: false
@@ -51,6 +52,8 @@ jobs:
             else
               python3 scripts/publish_youtube.py --audit-yt-status
             fi
+          elif [ "${{ inputs.mode }}" = "sync_scheduled_titles" ]; then
+            python3 scripts/publish_youtube.py --sync-scheduled-titles --audit-yt-status
           else
             python3 scripts/publish_youtube.py --backfill-thumbnails
           fi

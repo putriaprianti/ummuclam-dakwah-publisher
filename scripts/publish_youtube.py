@@ -335,17 +335,63 @@ def audit_youtube_videos() -> None:
         )
 
 
+def sync_scheduled_titles() -> int:
+    """Sync updated title/description/tags from publish_metadata.json to already-scheduled YT Studio videos."""
+    import json
+
+    root = Path(__file__).resolve().parent.parent
+    sched_path = root / "episodes_schedule.json"
+    schedule = json.loads(sched_path.read_text(encoding="utf-8"))
+    youtube = get_youtube_client()
+    count = 0
+
+    for ep in schedule.get("episodes", []):
+        slot = ep.get("slots", {}).get("youtube_shorts", {})
+        if slot.get("status") != "scheduled":
+            continue
+        pr = slot.get("publish_result") or {}
+        vid = pr.get("video_id")
+        if not vid:
+            continue
+        meta = json.loads((root / ep["metadata_path"]).read_text(encoding="utf-8"))
+        yt = meta["youtube_shorts"]
+        new_title = yt["title"][:100]
+        body = {
+            "id": vid,
+            "snippet": {
+                "title": new_title,
+                "description": yt["description"],
+                "tags": yt.get("tags", []),
+                "categoryId": str(yt.get("category_id", "22")),
+                "defaultLanguage": "en",
+                "defaultAudioLanguage": "en",
+            },
+        }
+        youtube.videos().update(part="snippet", body=body).execute()
+        pr["title"] = new_title
+        count += 1
+        print(f"[YT Title Sync] Updated {ep['slug']} ({vid}) -> {new_title}")
+
+    if count:
+        sched_path.write_text(json.dumps(schedule, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return count
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--backfill-thumbnails", action="store_true")
     parser.add_argument("--replace-yt-slug", default="")
     parser.add_argument("--audit-yt-status", action="store_true")
+    parser.add_argument("--sync-scheduled-titles", action="store_true")
     args = parser.parse_args()
     if args.backfill_thumbnails:
         n = backfill_missing_thumbnails()
         print(f"Backfilled {n} YouTube thumbnail(s).")
     if args.replace_yt_slug:
         replace_scheduled_youtube_video(args.replace_yt_slug)
+    if args.sync_scheduled_titles:
+        n = sync_scheduled_titles()
+        print(f"Synced {n} scheduled YouTube title(s).")
     if args.audit_yt_status:
         audit_youtube_videos()
