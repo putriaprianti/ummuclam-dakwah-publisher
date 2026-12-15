@@ -227,8 +227,8 @@
           }
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-17T11:30:00-05:00",
-          "wib_label": "Kamis 23:30 WIB",
+          "publish_at_ny": "2026-12-17T06:00:00-05:00",
+          "wib_label": "Kamis 18:00 WIB",
           "status": "queued"
         }
       }
@@ -492,6 +492,28 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-19T12:00:00-05:00",
           "wib_label": "Minggu 20 Des 00:00 WIB (FYP Breaker Test #3)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 15,
+      "slug": "ep15_day01_allah_mentions_your_name",
+      "release_tag": "ep15-day01-lowpoly-v4",
+      "metadata_path": "episodes/ep15_day01_allah_mentions_your_name/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep15_day01_allah_mentions_your_name_lowpoly_v4_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep15_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-17T12:00:00-05:00",
+          "wib_label": "Jumat 18 Des 00:00 WIB (Day 1 of 30 · Real 3D Low-Poly V4)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-17T12:00:00-05:00",
+          "wib_label": "Jumat 18 Des 00:00 WIB (Day 1 of 30 · Real 3D Low-Poly V4)",
           "status": "queued"
         }
       }
