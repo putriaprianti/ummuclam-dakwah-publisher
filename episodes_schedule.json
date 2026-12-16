@@ -197,8 +197,8 @@
           "published_at_ny": "2026-12-15T19:41:07.646769-05:00"
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-16T06:00:00-05:00",
-          "wib_label": "Rabu 18:00 WIB",
+          "publish_at_ny": "2026-12-23T18:30:00-05:00",
+          "wib_label": "Kamis 24 Des 06:30 WIB",
           "status": "queued"
         }
       }
@@ -600,6 +600,28 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-22T12:00:00-05:00",
           "wib_label": "Rabu 23 Des 00:00 WIB (Day 4 of 30 · Real 3D Low-Poly V5)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 19,
+      "slug": "ep19_v6_cinema_2am_rain_peace",
+      "release_tag": "ep19-v6-pure-cinema",
+      "metadata_path": "episodes/ep19_v6_cinema_2am_rain_peace/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep19_v6_cinema_2am_rain_peace_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep19_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-16T06:00:00-05:00",
+          "wib_label": "Rabu 16 Des 18:00 WIB (A/B Test · V6 Pure Photorealistic Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-16T06:00:00-05:00",
+          "wib_label": "Rabu 16 Des 18:00 WIB (A/B Test · V6 Pure Photorealistic Cinema)",
           "status": "queued"
         }
       }
