@@ -485,12 +485,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-16T12:00:00-05:00",
           "wib_label": "Kamis 17 Des 00:00 WIB (FYP Breaker Test #2)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-16T13:22:27.110454-05:00",
+          "uploaded_at_ny": "2026-12-16T13:22:27.110454-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18043042592853283",
+            "creation_id": "18178118761426747",
+            "url": "https://www.instagram.com/reel/DhBPNMuBLlu/",
+            "first_comment_id": "18132411623304911"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-16T12:00:00-05:00",
           "wib_label": "Kamis 17 Des 00:00 WIB (FYP Breaker Test #2)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-15T06:10:44.534948-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -499,9 +508,9 @@
             "title": "Too tired to make du'a? Whisper 4 words #dua #islam",
             "publishAt": "2026-12-16T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-16T13:22:27.110454-05:00"
         }
       }
     },
