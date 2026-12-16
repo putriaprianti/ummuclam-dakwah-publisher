@@ -687,6 +687,336 @@
           }
         }
       }
+    },
+    {
+      "episode": 20,
+      "slug": "ep20_v61_dua_musa_rizq",
+      "release_tag": "ep20-v61-dua-musa",
+      "metadata_path": "episodes/ep20_v61_dua_musa_rizq/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep20_v61_dua_musa_rizq_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep20_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-24T18:30:00-05:00",
+          "wib_label": "Jumat 25 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-24T18:30:00-05:00",
+          "wib_label": "Jumat 25 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 21,
+      "slug": "ep21_v61_friday_dua_ayyub_healing",
+      "release_tag": "ep21-v61-dua-ayyub",
+      "metadata_path": "episodes/ep21_v61_friday_dua_ayyub_healing/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep21_v61_friday_dua_ayyub_healing_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep21_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-25T09:30:00-05:00",
+          "wib_label": "Jumat 25 Des 21:30 WIB (Jumu'ah Peak · V6.1)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-25T09:30:00-05:00",
+          "wib_label": "Jumat 25 Des 21:30 WIB (Jumu'ah Peak · V6.1)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 22,
+      "slug": "ep22_v61_dua_when_stuck_taha",
+      "release_tag": "ep22-v61-dua-taha",
+      "metadata_path": "episodes/ep22_v61_dua_when_stuck_taha/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep22_v61_dua_when_stuck_taha_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep22_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-26T18:30:00-05:00",
+          "wib_label": "Minggu 27 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-26T18:30:00-05:00",
+          "wib_label": "Minggu 27 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 23,
+      "slug": "ep23_v61_3am_tahajjud_dua",
+      "release_tag": "ep23-v61-tahajjud-dua",
+      "metadata_path": "episodes/ep23_v61_3am_tahajjud_dua/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep23_v61_3am_tahajjud_dua_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep23_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-27T18:30:00-05:00",
+          "wib_label": "Senin 28 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-27T18:30:00-05:00",
+          "wib_label": "Senin 28 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 24,
+      "slug": "ep24_v61_dua_anxiety_grief",
+      "release_tag": "ep24-v61-dua-anxiety",
+      "metadata_path": "episodes/ep24_v61_dua_anxiety_grief/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep24_v61_dua_anxiety_grief_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep24_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-28T18:30:00-05:00",
+          "wib_label": "Selasa 29 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-28T18:30:00-05:00",
+          "wib_label": "Selasa 29 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 25,
+      "slug": "ep25_v61_dua_yaqub_silent_grief",
+      "release_tag": "ep25-v61-dua-yaqub",
+      "metadata_path": "episodes/ep25_v61_dua_yaqub_silent_grief/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep25_v61_dua_yaqub_silent_grief_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep25_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-29T18:30:00-05:00",
+          "wib_label": "Rabu 30 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-29T18:30:00-05:00",
+          "wib_label": "Rabu 30 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 26,
+      "slug": "ep26_v61_dua_before_year_ends",
+      "release_tag": "ep26-v61-dua-year-end",
+      "metadata_path": "episodes/ep26_v61_dua_before_year_ends/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep26_v61_dua_before_year_ends_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep26_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-30T18:30:00-05:00",
+          "wib_label": "Kamis 31 Des 06:30 WIB (Year-End Du'a · V6.1)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-30T18:30:00-05:00",
+          "wib_label": "Kamis 31 Des 06:30 WIB (Year-End Du'a · V6.1)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 27,
+      "slug": "ep27_v61_new_year_dua_isra",
+      "release_tag": "ep27-v61-new-year-dua",
+      "metadata_path": "episodes/ep27_v61_new_year_dua_isra/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep27_v61_new_year_dua_isra_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep27_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2026-12-31T18:30:00-05:00",
+          "wib_label": "Jumat 1 Jan 06:30 WIB (New Year Du'a · V6.1)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2026-12-31T18:30:00-05:00",
+          "wib_label": "Jumat 1 Jan 06:30 WIB (New Year Du'a · V6.1)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 28,
+      "slug": "ep28_v61_friday_dua_parents",
+      "release_tag": "ep28-v61-dua-parents",
+      "metadata_path": "episodes/ep28_v61_friday_dua_parents/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep28_v61_friday_dua_parents_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep28_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-01T09:30:00-05:00",
+          "wib_label": "Jumat 1 Jan 21:30 WIB (1st Jumu'ah 2027 · V6.1)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-01T09:30:00-05:00",
+          "wib_label": "Jumat 1 Jan 21:30 WIB (1st Jumu'ah 2027 · V6.1)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 29,
+      "slug": "ep29_v61_dua_zakariyya_impossible",
+      "release_tag": "ep29-v61-dua-zakariyya",
+      "metadata_path": "episodes/ep29_v61_dua_zakariyya_impossible/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep29_v61_dua_zakariyya_impossible_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep29_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-02T18:30:00-05:00",
+          "wib_label": "Minggu 3 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-02T18:30:00-05:00",
+          "wib_label": "Minggu 3 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 30,
+      "slug": "ep30_v61_dua_nuh_two_words",
+      "release_tag": "ep30-v61-dua-nuh",
+      "metadata_path": "episodes/ep30_v61_dua_nuh_two_words/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep30_v61_dua_nuh_two_words_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep30_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-03T18:30:00-05:00",
+          "wib_label": "Senin 4 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-03T18:30:00-05:00",
+          "wib_label": "Senin 4 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 31,
+      "slug": "ep31_v61_dua_steadfast_heart",
+      "release_tag": "ep31-v61-dua-guidance",
+      "metadata_path": "episodes/ep31_v61_dua_steadfast_heart/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep31_v61_dua_steadfast_heart_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep31_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-04T18:30:00-05:00",
+          "wib_label": "Selasa 5 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-04T18:30:00-05:00",
+          "wib_label": "Selasa 5 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 32,
+      "slug": "ep32_v61_dua_calms_fear_hasbunallah",
+      "release_tag": "ep32-v61-dua-hasbunallah",
+      "metadata_path": "episodes/ep32_v61_dua_calms_fear_hasbunallah/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep32_v61_dua_calms_fear_hasbunallah_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep32_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-05T18:30:00-05:00",
+          "wib_label": "Rabu 6 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-05T18:30:00-05:00",
+          "wib_label": "Rabu 6 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 33,
+      "slug": "ep33_v61_dua_before_sleep",
+      "release_tag": "ep33-v61-dua-sleep",
+      "metadata_path": "episodes/ep33_v61_dua_before_sleep/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep33_v61_dua_before_sleep_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep33_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-06T18:30:00-05:00",
+          "wib_label": "Kamis 7 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-06T18:30:00-05:00",
+          "wib_label": "Kamis 7 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
+    },
+    {
+      "episode": 34,
+      "slug": "ep34_v61_why_allah_delays_dua",
+      "release_tag": "ep34-v61-delayed-dua",
+      "metadata_path": "episodes/ep34_v61_why_allah_delays_dua/publish_metadata.json",
+      "assets": {
+        "video_9x16": "dakwah_ep34_v61_why_allah_delays_dua_9x16.mp4",
+        "thumbnail_9x16": "thumbnail_ep34_9x16.png"
+      },
+      "slots": {
+        "instagram_reels": {
+          "publish_at_ny": "2027-01-07T18:30:00-05:00",
+          "wib_label": "Jumat 8 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        },
+        "youtube_shorts": {
+          "publish_at_ny": "2027-01-07T18:30:00-05:00",
+          "wib_label": "Jumat 8 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "status": "queued"
+        }
+      }
     }
   ]
 }
