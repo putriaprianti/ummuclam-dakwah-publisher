@@ -169,12 +169,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-15T18:30:00-05:00",
           "wib_label": "Rabu 06:30 WIB",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-15T19:41:07.646769-05:00",
+          "uploaded_at_ny": "2026-12-15T19:41:07.646769-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18005863638107670",
+            "creation_id": "18177892369426747",
+            "url": "https://www.instagram.com/reel/Dg_VuIfBNuJ/",
+            "first_comment_id": "17922195900538188"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-15T18:30:00-05:00",
           "wib_label": "Rabu 06:30 WIB",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-15T05:49:57.189019-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -183,9 +192,9 @@
             "title": "Too exhausted to pray? 2-minute reset #dua #islam",
             "publishAt": "2026-12-15T23:30:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-15T19:41:07.646769-05:00"
         },
         "instagram_post": {
           "publish_at_ny": "2026-12-16T06:00:00-05:00",
@@ -514,7 +523,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-17T12:00:00-05:00",
           "wib_label": "Jumat 18 Des 00:00 WIB (Day 1 of 30 · Real 3D Low-Poly V4)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-15T19:41:07.646769-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "6ln2cvg9PSo",
+            "url": "https://youtube.com/shorts/6ln2cvg9PSo",
+            "title": "Allah mentions YOUR name right now #quran #islam",
+            "publishAt": "2026-12-17T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
