@@ -161,6 +161,14 @@ def main():
             yslot["status"] = "published"
             yslot["published_at_ny"] = now_ny.isoformat()
             changed = True
+            notify_publish_success(
+                slug=item["slug"],
+                platform="youtube_shorts",
+                title_or_caption=f"[LIVE TERJADWAL YT] {meta.get('youtube_shorts', {}).get('title', item['slug'])}",
+                live_url=res.get("url"),
+                ny_time=now_str,
+                dry_run=args.dry_run,
+            )
 
     # Build prioritized due queue: Reels & Shorts first, IG Feed Posts second so Feed Posts never starve/throttle Reels!
     plat_priority = {"youtube_shorts": 0, "instagram_reels": 1, "instagram_post": 2}

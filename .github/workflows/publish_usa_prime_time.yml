@@ -1,15 +1,17 @@
 name: Ummuclam Auto-Publish (USA Prime Time + Auto-Retry + Telegram)
 
 on:
-  # Hybrid Mode: targeted USA Prime Time slots only (6x/day instead of 48x/day) so GitHub Actions
-  # does NOT throttle our schedule! YouTube Shorts are pre-scheduled natively in YouTube Studio
-  # (100% exact to the second), while IG Reels/Posts fire cleanly at USA EST slots:
-  #   11:05 UTC = 06:05 EST (IG Morning Post) | 14:35 UTC = 09:35 EST (Friday Jumu'ah Peak)
-  #   16:35 UTC = 11:35 EST (IG Midday Post)  | 17:05 UTC = 12:05 EST (FYP Midday Peak)
-  #   23:35 UTC = 18:35 EST (Daily USA Prime) | 01:05 UTC = 20:05 EST (Evening Fallback)
+  # Hybrid Mode: off-peak prime minutes (avoiding :00/:05/:30/:35 GitHub cron congestion!)
+  # YouTube Shorts are pre-scheduled natively in YouTube Studio (100% exact to the second),
+  # while IG Reels/Posts & live YT confirmations fire cleanly at USA EST slots + morning catch-up:
+  #   11:13 UTC = 06:13 EST (IG Morning Post)  | 14:41 UTC = 09:41 EST (Friday Jumu'ah Peak)
+  #   16:41 UTC = 11:41 EST (IG Midday Post)   | 17:13 UTC = 12:13 EST (Midday Series Peak)
+  #   23:41 UTC = 18:41 EST (Daily USA Prime)  | 00:17 UTC = 19:17 EST (Prime Catch-Up)
+  #   01:41 UTC = 20:41 EST (Evening Fallback)
   schedule:
-    - cron: "5 11,17,1 * * *"
-    - cron: "35 14,16,23 * * *"
+    - cron: "13 11,17 * * *"
+    - cron: "41 14,16,23,1 * * *"
+    - cron: "17 0 * * *"
   workflow_dispatch:
     inputs:
       episode:

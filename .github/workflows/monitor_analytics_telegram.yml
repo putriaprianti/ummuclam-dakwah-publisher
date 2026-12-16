@@ -1,10 +1,10 @@
 name: Ummuclam YT & IG Analytics Monitor + Telegram Report
 
 on:
-  # Runs twice weekly (Monday & Thursday 09:00 EST / 14:00 UTC / 21:00 WIB)
-  # to monitor views, retention drop-off, growth delta, and content expansion ideas.
+  # Runs DAILY every morning at 01:19 UTC (08:19 WIB / 20:19 EST) — off-peak minute so GitHub
+  # never drops it — reporting fresh YT & IG views, retention diagnosis, and growth delta to Telegram.
   schedule:
-    - cron: "0 14 * * 1,4"
+    - cron: "19 1 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
