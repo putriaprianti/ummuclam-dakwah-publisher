@@ -8,8 +8,17 @@ Requires GitHub Secrets:
   - TELEGRAM_BOT_TOKEN (from @BotFather)
   - TELEGRAM_CHAT_ID   (your personal chat ID or private channel/group ID)
 """
+import html
 import os
+import re
 from typing import Optional
+
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _strip_html_for_fallback(text: str) -> str:
+    """Convert HTML-formatted Telegram text into safe plain text for fallback delivery."""
+    return html.unescape(_HTML_TAG_RE.sub("", text))
 
 
 def send_telegram_message(text: str, parse_mode: str = "HTML", dry_run: bool = False) -> dict:
@@ -45,16 +54,29 @@ def send_telegram_message(text: str, parse_mode: str = "HTML", dry_run: bool = F
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     sent_ids = []
     for ch in chunks:
-        resp = requests.post(
-            url,
-            json={
+        payload = {
+            "chat_id": chat_id,
+            "text": ch,
+            "disable_web_page_preview": True,
+        }
+        if parse_mode:
+            payload["parse_mode"] = parse_mode
+
+        resp = requests.post(url, json=payload, timeout=30)
+        if resp.status_code == 400 and parse_mode:
+            print(
+                f"[Telegram] HTTP 400 with parse_mode={parse_mode!r}: {resp.text[:300]}. "
+                "Retrying as plain text..."
+            )
+            fallback_payload = {
                 "chat_id": chat_id,
-                "text": ch,
-                "parse_mode": parse_mode,
+                "text": _strip_html_for_fallback(ch)[:4096],
                 "disable_web_page_preview": True,
-            },
-            timeout=30,
-        )
+            }
+            resp = requests.post(url, json=fallback_payload, timeout=30)
+
+        if not resp.ok:
+            print(f"[Telegram] HTTP {resp.status_code} error: {resp.text[:300]}")
         resp.raise_for_status()
         sent_ids.append(resp.json().get("result", {}).get("message_id"))
     return {"sent": True, "message_ids": sent_ids}
@@ -68,15 +90,20 @@ def notify_publish_success(
     ny_time: str,
     dry_run: bool = False,
 ) -> dict:
+    safe_slug = html.escape(slug, quote=False)
+    safe_platform = html.escape(platform, quote=False)
+    safe_ny_time = html.escape(ny_time, quote=False)
+    safe_title = html.escape(title_or_caption[:120], quote=False)
     msg = (
         f"<b>✅ UPLOAD SUKSES — @ummuclam</b>\n"
-        f"• <b>Episode:</b> <code>{slug}</code>\n"
-        f"• <b>Platform:</b> <code>{platform}</code>\n"
-        f"• <b>Waktu USA (NY):</b> {ny_time}\n"
-        f"• <b>Judul/Caption:</b> {title_or_caption[:120]}\n"
+        f"• <b>Episode:</b> <code>{safe_slug}</code>\n"
+        f"• <b>Platform:</b> <code>{safe_platform}</code>\n"
+        f"• <b>Waktu USA (NY):</b> {safe_ny_time}\n"
+        f"• <b>Judul/Caption:</b> {safe_title}\n"
     )
     if live_url:
-        msg += f"• <b>Link:</b> {live_url}\n"
+        safe_url = html.escape(live_url, quote=False)
+        msg += f"• <b>Link:</b> {safe_url}\n"
     return send_telegram_message(msg, dry_run=dry_run)
 
 
@@ -90,14 +117,18 @@ def notify_publish_failure(
     dry_run: bool = False,
 ) -> dict:
     actions_url = f"https://github.com/{repo}/actions"
-    safe_err = error_detail.replace("<", "&lt;").replace(">", "&gt;")[:900]
+    safe_slug = html.escape(slug, quote=False)
+    safe_platform = html.escape(platform, quote=False)
+    safe_ny_time = html.escape(ny_time, quote=False)
+    safe_err = html.escape(error_detail[:900], quote=False)
+    safe_actions_url = html.escape(actions_url, quote=False)
     msg = (
         f"<b>🚨 GAGAL UPLOAD (Setelah {attempts}x Percobaan) — @ummuclam</b>\n"
-        f"• <b>Episode:</b> <code>{slug}</code>\n"
-        f"• <b>Platform:</b> <code>{platform}</code>\n"
-        f"• <b>Waktu USA (NY):</b> {ny_time}\n"
+        f"• <b>Episode:</b> <code>{safe_slug}</code>\n"
+        f"• <b>Platform:</b> <code>{safe_platform}</code>\n"
+        f"• <b>Waktu USA (NY):</b> {safe_ny_time}\n"
         f"• <b>Error Terakhir:</b>\n<code>{safe_err}</code>\n\n"
         f"👉 <b>Tindakan:</b> Cek token/izin di GitHub Secrets atau jalankan ulang 1 klik di:\n"
-        f"{actions_url}"
+        f"{safe_actions_url}"
     )
     return send_telegram_message(msg, dry_run=dry_run)
