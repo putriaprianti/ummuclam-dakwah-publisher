@@ -483,7 +483,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-22T18:30:00-05:00",
           "wib_label": "Rabu 06:30 WIB",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "NH3mRoAx8Kg",
+            "url": "https://youtube.com/shorts/NH3mRoAx8Kg",
+            "title": "Still awake at 2 AM overthinking tomorrow? #tawakkul #dua",
+            "publishAt": "2026-12-22T23:30:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         },
         "instagram_post": {
           "publish_at_ny": "2026-12-23T11:30:00-05:00",
@@ -808,7 +819,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-24T18:30:00-05:00",
           "wib_label": "Jumat 25 Des 06:30 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "ZsXQNA0pW8I",
+            "url": "https://youtube.com/shorts/ZsXQNA0pW8I",
+            "title": "The 5-word du'a of Prophet Musa for rizq #dua #islam",
+            "publishAt": "2026-12-24T23:30:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -830,7 +852,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-25T09:30:00-05:00",
           "wib_label": "Jumat 25 Des 21:30 WIB (Jumu'ah Peak · V6.1)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "QtsVGKL1Jm4",
+            "url": "https://youtube.com/shorts/QtsVGKL1Jm4",
+            "title": "Say this du'a on Friday when life hurts #dua #islam",
+            "publishAt": "2026-12-25T14:30:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -852,7 +885,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-26T18:30:00-05:00",
           "wib_label": "Minggu 27 Des 06:30 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "fYHM-XaO2Lo",
+            "url": "https://youtube.com/shorts/fYHM-XaO2Lo",
+            "title": "Make this du'a when you feel totally stuck #dua #quran",
+            "publishAt": "2026-12-26T23:30:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
