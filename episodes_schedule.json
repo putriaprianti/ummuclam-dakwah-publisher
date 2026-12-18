@@ -724,7 +724,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-22T12:00:00-05:00",
           "wib_label": "Rabu 23 Des 00:00 WIB (Day 4 of 30 · Real 3D Low-Poly V5)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-18T00:24:06.608082-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "71uWtay3ZXo",
+            "url": "https://youtube.com/shorts/71uWtay3ZXo",
+            "title": "Allah doesn't just erase your past sins #islam #tawbah",
+            "publishAt": "2026-12-22T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
