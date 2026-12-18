@@ -313,12 +313,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-18T09:30:00-05:00",
           "wib_label": "Jumat 21:30 WIB (Jumu'ah Peak)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-18T11:46:07.280797-05:00",
+          "uploaded_at_ny": "2026-12-18T11:46:07.280797-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18405171775164796",
+            "creation_id": "18178563607426747",
+            "url": "https://www.instagram.com/reel/DhGNznAT5Am/",
+            "first_comment_id": "18138599059676188"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-18T09:30:00-05:00",
           "wib_label": "Jumat 21:30 WIB (Jumu'ah Peak)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-16T07:18:27.778423-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -327,9 +336,9 @@
             "title": "In sujood with no words left? Whisper this #dua #islam",
             "publishAt": "2026-12-18T14:30:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-18T11:46:07.280797-05:00"
         },
         "instagram_post": {
           "publish_at_ny": "2026-12-19T06:00:00-05:00",
