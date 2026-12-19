@@ -969,7 +969,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-27T12:00:00-05:00",
           "wib_label": "Senin 28 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "-_yfzgy3dDo",
+            "url": "https://youtube.com/shorts/-_yfzgy3dDo",
+            "title": "Whisper this du'a when anxiety won't stop",
+            "publishAt": "2026-12-27T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -991,7 +1002,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-28T12:00:00-05:00",
           "wib_label": "Selasa 29 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "TATaOqND7cM",
+            "url": "https://youtube.com/shorts/TATaOqND7cM",
+            "title": "The du'a of Prophet Yaqub for silent grief",
+            "publishAt": "2026-12-28T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -1013,7 +1035,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-30T12:00:00-05:00",
           "wib_label": "Kamis 31 Des 00:00 WIB (Year-End Du'a · V6.1)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "vcu1_48ZBoM",
+            "url": "https://youtube.com/shorts/vcu1_48ZBoM",
+            "title": "Before this year ends, whisper this du'a",
+            "publishAt": "2026-12-30T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -1079,7 +1112,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-29T12:00:00-05:00",
           "wib_label": "Rabu 30 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "JPu7vw4XEfc",
+            "url": "https://youtube.com/shorts/JPu7vw4XEfc",
+            "title": "When a du'a feels impossible, remember him",
+            "publishAt": "2026-12-29T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
