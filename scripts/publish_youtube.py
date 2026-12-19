@@ -4,6 +4,7 @@ Upload YouTube Shorts video + title + description + tags + thumbnail
 for @ummuclam using YouTube Data API v3 (OAuth2 Refresh Token from GitHub Secrets).
 """
 import os
+import re
 import tempfile
 from pathlib import Path
 from typing import Optional
@@ -13,6 +14,13 @@ YOUTUBE_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
+
+
+def _clean_yt_title(title: str) -> str:
+    """Strip inline #hashtags from YouTube Shorts titles (keep hashtags in description)."""
+    cleaned = re.sub(r"\s*#\w+", "", title or "").strip()
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    return cleaned[:100]
 
 
 def _download_file(url: str, dest: Path) -> Path:
@@ -58,7 +66,7 @@ def publish_youtube_short(
     dry_run: bool = False,
 ) -> dict:
     yt = meta["youtube_shorts"]
-    title = yt["title"][:100]
+    title = _clean_yt_title(yt["title"])
     description = yt["description"]
     tags = yt.get("tags", [])
     category_id = str(yt.get("category_id", "22"))  # 22 = People & Blogs
@@ -336,8 +344,9 @@ def audit_youtube_videos() -> None:
 
 
 def sync_scheduled_titles() -> int:
-    """Sync updated title/description/tags from publish_metadata.json to already-scheduled YT Studio videos."""
+    """Sync cleaned title/description/tags AND updated publishAt schedule to already-scheduled YT Studio videos."""
     import json
+    from datetime import datetime, timezone
 
     root = Path(__file__).resolve().parent.parent
     sched_path = root / "episodes_schedule.json"
@@ -355,7 +364,14 @@ def sync_scheduled_titles() -> int:
             continue
         meta = json.loads((root / ep["metadata_path"]).read_text(encoding="utf-8"))
         yt = meta["youtube_shorts"]
-        new_title = yt["title"][:100]
+        new_title = _clean_yt_title(yt["title"])
+
+        pub_iso = slot.get("publish_at_ny")
+        publish_at_utc = None
+        if pub_iso:
+            dt = datetime.fromisoformat(pub_iso)
+            publish_at_utc = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
         body = {
             "id": vid,
             "snippet": {
@@ -367,10 +383,21 @@ def sync_scheduled_titles() -> int:
                 "defaultAudioLanguage": "en",
             },
         }
-        youtube.videos().update(part="snippet", body=body).execute()
+        parts = "snippet"
+        if publish_at_utc:
+            body["status"] = {
+                "privacyStatus": "private",
+                "publishAt": publish_at_utc,
+                "selfDeclaredMadeForKids": False,
+            }
+            parts = "snippet,status"
+
+        youtube.videos().update(part=parts, body=body).execute()
         pr["title"] = new_title
+        if publish_at_utc:
+            pr["publishAt"] = publish_at_utc
         count += 1
-        print(f"[YT Title Sync] Updated {ep['slug']} ({vid}) -> {new_title}")
+        print(f"[YT Sync] Updated {ep['slug']} ({vid}) -> {new_title} | publishAt={publish_at_utc}")
 
     if count:
         sched_path.write_text(json.dumps(schedule, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
