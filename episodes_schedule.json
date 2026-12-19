@@ -5,7 +5,7 @@
   "timezone": "America/New_York",
   "prime_time_guide_usa": {
     "cadence": "DAILY (1 Episode / Hari — IG Reels + YouTube Shorts serentak)",
-    "reels_and_shorts_daily_peak": "Every day 6:30 PM EST (06:30 WIB besoknya) | Friday Jumu'ah Peak 9:30 AM EST (21:30 WIB)",
+    "reels_and_shorts_daily_peak": "Every day 12:00 PM EST (00:00 WIB besoknya — proven top slot) | Friday Jumu'ah Peak 9:30 AM EST (21:30 WIB)",
     "instagram_feed_4x5_peak": "Next midday 11:30 AM EST (23:30 WIB) — 2nd daily IG touchpoint without cannibalizing Reels"
   },
   "episodes": [
@@ -368,20 +368,20 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-19T18:30:00-05:00",
-          "wib_label": "Minggu 06:30 WIB",
+          "publish_at_ny": "2027-01-07T12:00:00-05:00",
+          "wib_label": "Jumat 8 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-19T18:30:00-05:00",
-          "wib_label": "Minggu 06:30 WIB",
+          "publish_at_ny": "2027-01-07T12:00:00-05:00",
+          "wib_label": "Jumat 8 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "scheduled",
           "uploaded_at_ny": "2026-12-16T22:31:06.434864-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
             "video_id": "kdXvG7PDRck",
             "url": "https://youtube.com/shorts/kdXvG7PDRck",
-            "title": "Feel like everyone else is further ahead? #tawakkul #islam",
+            "title": "Feel like everyone else is further ahead?",
             "publishAt": "2026-12-19T23:30:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -389,8 +389,8 @@
           }
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-20T06:00:00-05:00",
-          "wib_label": "Minggu 18:00 WIB",
+          "publish_at_ny": "2027-01-08T06:00:00-05:00",
+          "wib_label": "Jumat 8 Jan 18:00 WIB",
           "status": "queued"
         }
       }
@@ -407,20 +407,20 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-20T18:30:00-05:00",
-          "wib_label": "Senin 06:30 WIB",
+          "publish_at_ny": "2027-01-09T12:00:00-05:00",
+          "wib_label": "Minggu 10 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-20T18:30:00-05:00",
-          "wib_label": "Senin 06:30 WIB",
+          "publish_at_ny": "2027-01-09T12:00:00-05:00",
+          "wib_label": "Minggu 10 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "scheduled",
           "uploaded_at_ny": "2026-12-17T12:13:19.539494-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
             "video_id": "bwFCUAZuaA4",
             "url": "https://youtube.com/shorts/bwFCUAZuaA4",
-            "title": "Why are we so harsh to ourselves? #hadith #islam",
+            "title": "Why are we so harsh to ourselves?",
             "publishAt": "2026-12-20T23:30:00Z",
             "thumbnail_warning": "<HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=bwFCUAZuaA4&alt=json&uploadType=media returned \"The thumbnail can't be set for the specified video. The request might not be properly authorized.\". Details: \"[{'message': \"The thumbnail can't be set for the specified video. The request might not be properly authorized.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'videoId', 'locationType': 'parameter'}]\">",
             "first_comment_posted": false,
@@ -428,8 +428,8 @@
           }
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-21T06:00:00-05:00",
-          "wib_label": "Senin 18:00 WIB",
+          "publish_at_ny": "2027-01-10T06:00:00-05:00",
+          "wib_label": "Minggu 10 Jan 18:00 WIB",
           "status": "queued"
         }
       }
@@ -446,20 +446,20 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-21T18:30:00-05:00",
-          "wib_label": "Selasa 06:30 WIB",
+          "publish_at_ny": "2027-01-10T12:00:00-05:00",
+          "wib_label": "Senin 11 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-21T18:30:00-05:00",
-          "wib_label": "Selasa 06:30 WIB",
+          "publish_at_ny": "2027-01-10T12:00:00-05:00",
+          "wib_label": "Senin 11 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "scheduled",
           "uploaded_at_ny": "2026-12-17T12:13:19.539494-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
             "video_id": "7-VHPqfQzzw",
             "url": "https://youtube.com/shorts/7-VHPqfQzzw",
-            "title": "Before you reply to an angry comment #quran #islam",
+            "title": "Before you reply to an angry comment",
             "publishAt": "2026-12-21T23:30:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -467,8 +467,8 @@
           }
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-22T06:00:00-05:00",
-          "wib_label": "Selasa 18:00 WIB",
+          "publish_at_ny": "2027-01-11T06:00:00-05:00",
+          "wib_label": "Senin 11 Jan 18:00 WIB",
           "status": "queued"
         }
       }
@@ -485,20 +485,20 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-22T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2027-01-11T12:00:00-05:00",
+          "wib_label": "Selasa 12 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-22T18:30:00-05:00",
-          "wib_label": "Rabu 06:30 WIB",
+          "publish_at_ny": "2027-01-11T12:00:00-05:00",
+          "wib_label": "Selasa 12 Jan 00:00 WIB (Deferred Buffer · Lumreels)",
           "status": "scheduled",
           "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
             "video_id": "NH3mRoAx8Kg",
             "url": "https://youtube.com/shorts/NH3mRoAx8Kg",
-            "title": "Still awake at 2 AM overthinking tomorrow? #tawakkul #dua",
+            "title": "Still awake at 2 AM overthinking tomorrow?",
             "publishAt": "2026-12-22T23:30:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -506,8 +506,8 @@
           }
         },
         "instagram_post": {
-          "publish_at_ny": "2026-12-23T11:30:00-05:00",
-          "wib_label": "Rabu 23:30 WIB",
+          "publish_at_ny": "2027-01-12T06:00:00-05:00",
+          "wib_label": "Selasa 12 Jan 18:00 WIB",
           "status": "queued"
         }
       }
@@ -618,7 +618,7 @@
             "platform": "youtube_shorts",
             "video_id": "XQVtQBom1p8",
             "url": "https://youtube.com/shorts/XQVtQBom1p8",
-            "title": "Chest feels heavy? Notice this word twice #quran #islam",
+            "title": "Chest feels heavy? Notice this word twice",
             "publishAt": "2026-12-19T17:00:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -693,7 +693,7 @@
             "platform": "youtube_shorts",
             "video_id": "K8vcbyIRIA0",
             "url": "https://youtube.com/shorts/K8vcbyIRIA0",
-            "title": "The 1 du'a Allah answered in total darkness #dua #islam",
+            "title": "The 1 du'a Allah answered in total darkness",
             "publishAt": "2026-12-20T17:00:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -726,7 +726,7 @@
             "platform": "youtube_shorts",
             "video_id": "YiA1bC3L6N0",
             "url": "https://youtube.com/shorts/YiA1bC3L6N0",
-            "title": "Why Allah broke the plan you begged for #quran #tawakkul",
+            "title": "Why Allah broke the plan you begged for",
             "publishAt": "2026-12-21T17:00:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -759,7 +759,7 @@
             "platform": "youtube_shorts",
             "video_id": "71uWtay3ZXo",
             "url": "https://youtube.com/shorts/71uWtay3ZXo",
-            "title": "Allah doesn't just erase your past sins #islam #tawbah",
+            "title": "Allah doesn't just erase your past sins",
             "publishAt": "2026-12-22T17:00:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -821,20 +821,20 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-24T18:30:00-05:00",
-          "wib_label": "Jumat 25 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-23T12:00:00-05:00",
+          "wib_label": "Kamis 24 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-24T18:30:00-05:00",
-          "wib_label": "Jumat 25 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-23T12:00:00-05:00",
+          "wib_label": "Kamis 24 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "scheduled",
           "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
             "video_id": "ZsXQNA0pW8I",
             "url": "https://youtube.com/shorts/ZsXQNA0pW8I",
-            "title": "The 5-word du'a of Prophet Musa for rizq #dua #islam",
+            "title": "The 5-word du'a of Prophet Musa for rizq",
             "publishAt": "2026-12-24T23:30:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -867,7 +867,7 @@
             "platform": "youtube_shorts",
             "video_id": "QtsVGKL1Jm4",
             "url": "https://youtube.com/shorts/QtsVGKL1Jm4",
-            "title": "Say this du'a on Friday when life hurts #dua #islam",
+            "title": "Say this du'a on Friday when life hurts",
             "publishAt": "2026-12-25T14:30:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -887,20 +887,20 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-26T18:30:00-05:00",
-          "wib_label": "Minggu 27 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-24T12:00:00-05:00",
+          "wib_label": "Jumat 25 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-26T18:30:00-05:00",
-          "wib_label": "Minggu 27 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-24T12:00:00-05:00",
+          "wib_label": "Jumat 25 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "scheduled",
           "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
             "video_id": "fYHM-XaO2Lo",
             "url": "https://youtube.com/shorts/fYHM-XaO2Lo",
-            "title": "Make this du'a when you feel totally stuck #dua #quran",
+            "title": "Make this du'a when you feel totally stuck",
             "publishAt": "2026-12-26T23:30:00Z",
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
@@ -920,13 +920,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-27T18:30:00-05:00",
-          "wib_label": "Senin 28 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-26T12:00:00-05:00",
+          "wib_label": "Minggu 27 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-27T18:30:00-05:00",
-          "wib_label": "Senin 28 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-26T12:00:00-05:00",
+          "wib_label": "Minggu 27 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -942,13 +942,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-28T18:30:00-05:00",
-          "wib_label": "Selasa 29 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-27T12:00:00-05:00",
+          "wib_label": "Senin 28 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-28T18:30:00-05:00",
-          "wib_label": "Selasa 29 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-27T12:00:00-05:00",
+          "wib_label": "Senin 28 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -964,13 +964,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-29T18:30:00-05:00",
-          "wib_label": "Rabu 30 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-28T12:00:00-05:00",
+          "wib_label": "Selasa 29 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-29T18:30:00-05:00",
-          "wib_label": "Rabu 30 Des 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-28T12:00:00-05:00",
+          "wib_label": "Selasa 29 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -986,13 +986,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-30T18:30:00-05:00",
-          "wib_label": "Kamis 31 Des 06:30 WIB (Year-End Du'a · V6.1)",
+          "publish_at_ny": "2026-12-30T12:00:00-05:00",
+          "wib_label": "Kamis 31 Des 00:00 WIB (Year-End Du'a · V6.1)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-30T18:30:00-05:00",
-          "wib_label": "Kamis 31 Des 06:30 WIB (Year-End Du'a · V6.1)",
+          "publish_at_ny": "2026-12-30T12:00:00-05:00",
+          "wib_label": "Kamis 31 Des 00:00 WIB (Year-End Du'a · V6.1)",
           "status": "queued"
         }
       }
@@ -1008,13 +1008,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2026-12-31T18:30:00-05:00",
-          "wib_label": "Jumat 1 Jan 06:30 WIB (New Year Du'a · V6.1)",
+          "publish_at_ny": "2026-12-31T12:00:00-05:00",
+          "wib_label": "Jumat 1 Jan 00:00 WIB (New Year Du'a · V6.1)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2026-12-31T18:30:00-05:00",
-          "wib_label": "Jumat 1 Jan 06:30 WIB (New Year Du'a · V6.1)",
+          "publish_at_ny": "2026-12-31T12:00:00-05:00",
+          "wib_label": "Jumat 1 Jan 00:00 WIB (New Year Du'a · V6.1)",
           "status": "queued"
         }
       }
@@ -1052,13 +1052,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-02T18:30:00-05:00",
-          "wib_label": "Minggu 3 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-29T12:00:00-05:00",
+          "wib_label": "Rabu 30 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-02T18:30:00-05:00",
-          "wib_label": "Minggu 3 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2026-12-29T12:00:00-05:00",
+          "wib_label": "Rabu 30 Des 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -1074,13 +1074,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-03T18:30:00-05:00",
-          "wib_label": "Senin 4 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-02T12:00:00-05:00",
+          "wib_label": "Minggu 3 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-03T18:30:00-05:00",
-          "wib_label": "Senin 4 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-02T12:00:00-05:00",
+          "wib_label": "Minggu 3 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -1096,13 +1096,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-04T18:30:00-05:00",
-          "wib_label": "Selasa 5 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-03T12:00:00-05:00",
+          "wib_label": "Senin 4 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-04T18:30:00-05:00",
-          "wib_label": "Selasa 5 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-03T12:00:00-05:00",
+          "wib_label": "Senin 4 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -1118,13 +1118,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-05T18:30:00-05:00",
-          "wib_label": "Rabu 6 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-04T12:00:00-05:00",
+          "wib_label": "Selasa 5 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-05T18:30:00-05:00",
-          "wib_label": "Rabu 6 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-04T12:00:00-05:00",
+          "wib_label": "Selasa 5 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -1140,13 +1140,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-06T18:30:00-05:00",
-          "wib_label": "Kamis 7 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-05T12:00:00-05:00",
+          "wib_label": "Rabu 6 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-06T18:30:00-05:00",
-          "wib_label": "Kamis 7 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-05T12:00:00-05:00",
+          "wib_label": "Rabu 6 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
@@ -1162,13 +1162,13 @@
       },
       "slots": {
         "instagram_reels": {
-          "publish_at_ny": "2027-01-07T18:30:00-05:00",
-          "wib_label": "Jumat 8 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-06T12:00:00-05:00",
+          "wib_label": "Kamis 7 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         },
         "youtube_shorts": {
-          "publish_at_ny": "2027-01-07T18:30:00-05:00",
-          "wib_label": "Jumat 8 Jan 06:30 WIB (V6.1 Hybrid Cinema)",
+          "publish_at_ny": "2027-01-06T12:00:00-05:00",
+          "wib_label": "Kamis 7 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
           "status": "queued"
         }
       }
