@@ -621,7 +621,7 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-19T12:00:00-05:00",
           "wib_label": "Minggu 20 Des 00:00 WIB (FYP Breaker Test #3)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-16T07:18:27.778423-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -630,9 +630,9 @@
             "title": "Chest feels heavy? Notice this word twice",
             "publishAt": "2026-12-19T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-19T13:47:42.308660-05:00"
         }
       }
     },
