@@ -1119,7 +1119,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2027-01-01T09:30:00-05:00",
           "wib_label": "Jumat 1 Jan 21:30 WIB (1st Jumu'ah 2027 · V6.1)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-20T15:34:40.955217-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "9PRNrGScJiU",
+            "url": "https://youtube.com/shorts/9PRNrGScJiU",
+            "title": "A short Friday du'a for your parents",
+            "publishAt": "2027-01-01T14:30:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -1174,7 +1185,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2027-01-02T12:00:00-05:00",
           "wib_label": "Minggu 3 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-20T15:34:40.955217-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "fJypkeXoKAQ",
+            "url": "https://youtube.com/shorts/fJypkeXoKAQ",
+            "title": "The 2-word du'a Prophet Nuh made in crisis",
+            "publishAt": "2027-01-02T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -1196,7 +1218,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2027-01-03T12:00:00-05:00",
           "wib_label": "Senin 4 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-20T15:34:40.955217-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "f_V0_5KgajQ",
+            "url": "https://youtube.com/shorts/f_V0_5KgajQ",
+            "title": "Say this du'a when you fear losing guidance",
+            "publishAt": "2027-01-03T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
@@ -1218,7 +1251,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2027-01-04T12:00:00-05:00",
           "wib_label": "Selasa 5 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-20T15:34:40.955217-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "EKQYUCrapkw",
+            "url": "https://youtube.com/shorts/EKQYUCrapkw",
+            "title": "The du'a that calms a terrified heart",
+            "publishAt": "2027-01-04T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
