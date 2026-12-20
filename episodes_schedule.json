@@ -714,7 +714,7 @@
         "youtube_shorts": {
           "publish_at_ny": "2026-12-20T12:00:00-05:00",
           "wib_label": "Senin 21 Des 00:00 WIB (Day 2 of 30 · Real 3D Low-Poly V5)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-17T12:13:19.539494-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -723,9 +723,9 @@
             "title": "The 1 du'a Allah answered in total darkness",
             "publishAt": "2026-12-20T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-20T13:49:10.716733-05:00"
         }
       }
     },
