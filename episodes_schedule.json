@@ -751,12 +751,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-21T12:00:00-05:00",
           "wib_label": "Selasa 22 Des 00:00 WIB (Day 3 of 30 · Real 3D Low-Poly V5)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-21T15:13:57.885355-05:00",
+          "uploaded_at_ny": "2026-12-21T15:13:57.885355-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18118716107168232",
+            "creation_id": "18179366521426747",
+            "url": "https://www.instagram.com/reel/DhOT6kqgfD_/",
+            "first_comment_id": "18024565691958354"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-21T12:00:00-05:00",
           "wib_label": "Selasa 22 Des 00:00 WIB (Day 3 of 30 · Real 3D Low-Poly V5)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-17T12:13:19.539494-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -765,9 +774,9 @@
             "title": "Why Allah broke the plan you begged for",
             "publishAt": "2026-12-21T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-21T15:13:57.885355-05:00"
         }
       }
     },
@@ -1293,7 +1302,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2027-01-05T12:00:00-05:00",
           "wib_label": "Rabu 6 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-21T15:13:57.885355-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "nceY6jml_hA",
+            "url": "https://youtube.com/shorts/nceY6jml_hA",
+            "title": "Whisper this du'a before you fall asleep",
+            "publishAt": "2027-01-05T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     },
