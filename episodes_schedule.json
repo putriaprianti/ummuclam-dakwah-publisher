@@ -1335,7 +1335,18 @@
         "youtube_shorts": {
           "publish_at_ny": "2027-01-06T12:00:00-05:00",
           "wib_label": "Kamis 7 Jan 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "scheduled",
+          "uploaded_at_ny": "2026-12-21T17:13:31.820461-05:00",
+          "publish_result": {
+            "platform": "youtube_shorts",
+            "video_id": "hsXINnmDczI",
+            "url": "https://youtube.com/shorts/hsXINnmDczI",
+            "title": "Why Allah delays your du'a (3 hidden gifts)",
+            "publishAt": "2027-01-06T17:00:00Z",
+            "thumbnail_uploaded": true,
+            "first_comment_posted": false,
+            "pending_first_comment": true
+          }
         }
       }
     }
