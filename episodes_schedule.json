@@ -709,7 +709,16 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-20T12:00:00-05:00",
           "wib_label": "Senin 21 Des 00:00 WIB (Day 2 of 30 · Real 3D Low-Poly V5)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-20T21:38:43.525550-05:00",
+          "uploaded_at_ny": "2026-12-20T21:38:43.525550-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18164477677512498",
+            "creation_id": "18179180254426747",
+            "url": "https://www.instagram.com/reel/DhMbJkGw56d/",
+            "first_comment_id": "18650482756005626"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-20T12:00:00-05:00",
