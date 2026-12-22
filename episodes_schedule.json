@@ -802,12 +802,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-22T12:00:00-05:00",
           "wib_label": "Rabu 23 Des 00:00 WIB (Day 4 of 30 · Real 3D Low-Poly V5)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-22T12:58:03.895581-05:00",
+          "uploaded_at_ny": "2026-12-22T12:58:03.895581-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18081386060460591",
+            "creation_id": "18179565676426747",
+            "url": "https://www.instagram.com/reel/DhQpKIkBz0O/",
+            "first_comment_id": "18186887623434779"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-22T12:00:00-05:00",
           "wib_label": "Rabu 23 Des 00:00 WIB (Day 4 of 30 · Real 3D Low-Poly V5)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-18T00:24:06.608082-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -816,9 +825,9 @@
             "title": "Allah doesn't just erase your past sins",
             "publishAt": "2026-12-22T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-22T12:58:03.895581-05:00"
         }
       }
     },
