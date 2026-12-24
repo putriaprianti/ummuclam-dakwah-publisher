@@ -980,12 +980,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-24T12:00:00-05:00",
           "wib_label": "Jumat 25 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-24T12:42:46.296928-05:00",
+          "uploaded_at_ny": "2026-12-24T12:42:46.296928-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "17960507049339304",
+            "creation_id": "18180021418426747",
+            "url": "https://www.instagram.com/reel/DhVw_h7Ng-x/",
+            "first_comment_id": "18113850038338191"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-24T12:00:00-05:00",
           "wib_label": "Jumat 25 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -996,7 +1005,8 @@
             "thumbnail_uploaded": true,
             "first_comment_posted": false,
             "pending_first_comment": true
-          }
+          },
+          "published_at_ny": "2026-12-24T12:42:46.296928-05:00"
         }
       }
     },
