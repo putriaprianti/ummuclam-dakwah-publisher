@@ -947,12 +947,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-25T09:30:00-05:00",
           "wib_label": "Jumat 25 Des 21:30 WIB (Jumu'ah Peak · V6.1)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-25T12:43:09.899442-05:00",
+          "uploaded_at_ny": "2026-12-25T12:43:09.899442-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18264392089308647",
+            "creation_id": "18180283453426747",
+            "url": "https://www.instagram.com/reel/DhYV1mPCdaH/",
+            "first_comment_id": "18120647975623536"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-25T09:30:00-05:00",
           "wib_label": "Jumat 25 Des 21:30 WIB (Jumu'ah Peak · V6.1)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-18T14:15:02.464699-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -961,9 +970,9 @@
             "title": "Say this du'a on Friday when life hurts",
             "publishAt": "2026-12-25T14:30:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-25T12:43:09.899442-05:00"
         }
       }
     },
