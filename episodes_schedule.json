@@ -1032,12 +1032,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-26T12:00:00-05:00",
           "wib_label": "Minggu 27 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-26T14:05:47.979930-05:00",
+          "uploaded_at_ny": "2026-12-26T14:05:47.979930-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "17922171174261841",
+            "creation_id": "18180538456426747",
+            "url": "https://www.instagram.com/reel/DhbEFoIg881/",
+            "first_comment_id": "17890287558652209"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-26T12:00:00-05:00",
           "wib_label": "Minggu 27 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-19T10:53:44.609450-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -1046,9 +1055,9 @@
             "title": "The 3 AM Tahajjud du'a Allah never rejects",
             "publishAt": "2026-12-26T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-26T14:05:47.979930-05:00"
         }
       }
     },
