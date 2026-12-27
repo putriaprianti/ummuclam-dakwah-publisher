@@ -1074,12 +1074,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-27T12:00:00-05:00",
           "wib_label": "Senin 28 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-27T12:23:15.738127-05:00",
+          "uploaded_at_ny": "2026-12-27T12:23:15.738127-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18141645592670610",
+            "creation_id": "18180748045426747",
+            "url": "https://www.instagram.com/reel/DhddJiJs3Ke/",
+            "first_comment_id": "17925800316551568"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-27T12:00:00-05:00",
           "wib_label": "Senin 28 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -1088,9 +1097,9 @@
             "title": "Whisper this du'a when anxiety won't stop",
             "publishAt": "2026-12-27T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-27T12:23:15.738127-05:00"
         }
       }
     },
