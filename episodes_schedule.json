@@ -1257,12 +1257,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-29T12:00:00-05:00",
           "wib_label": "Rabu 30 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-29T13:49:33.749254-05:00",
+          "uploaded_at_ny": "2026-12-29T13:49:33.749254-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18144566335727772",
+            "creation_id": "18181184608426747",
+            "url": "https://www.instagram.com/reel/DhiwrsCB3xz/",
+            "first_comment_id": "17898933702686396"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-29T12:00:00-05:00",
           "wib_label": "Rabu 30 Des 00:00 WIB (V6.1 Hybrid Cinema)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -1271,9 +1280,9 @@
             "title": "When a du'a feels impossible, remember him",
             "publishAt": "2026-12-29T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-29T13:49:33.749254-05:00"
         }
       }
     },
