@@ -1158,12 +1158,21 @@
         "instagram_reels": {
           "publish_at_ny": "2026-12-30T12:00:00-05:00",
           "wib_label": "Kamis 31 Des 00:00 WIB (Year-End Du'a · V6.1)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2026-12-30T13:26:34.872643-05:00",
+          "uploaded_at_ny": "2026-12-30T13:26:34.872643-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "18084900755568620",
+            "creation_id": "18181389268426747",
+            "url": "https://www.instagram.com/reel/DhlSx_yP6Wo/",
+            "first_comment_id": "18098103764203077"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2026-12-30T12:00:00-05:00",
           "wib_label": "Kamis 31 Des 00:00 WIB (Year-End Du'a · V6.1)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-19T15:15:21.248190-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -1172,9 +1181,9 @@
             "title": "Before this year ends, whisper this du'a",
             "publishAt": "2026-12-30T17:00:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2026-12-30T13:26:34.872643-05:00"
         }
       }
     },
