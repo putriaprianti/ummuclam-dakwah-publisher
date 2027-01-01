@@ -1242,12 +1242,21 @@
         "instagram_reels": {
           "publish_at_ny": "2027-01-01T09:30:00-05:00",
           "wib_label": "Jumat 1 Jan 21:30 WIB (1st Jumu'ah 2027 · V6.1)",
-          "status": "queued"
+          "status": "published",
+          "published_at_ny": "2027-01-01T13:51:50.746447-05:00",
+          "uploaded_at_ny": "2027-01-01T13:51:50.746447-05:00",
+          "publish_result": {
+            "platform": "instagram_reels",
+            "media_id": "17993808897083176",
+            "creation_id": "18181943248426747",
+            "url": "https://www.instagram.com/reel/DhqfRQQitx6/",
+            "first_comment_id": "17913927699331258"
+          }
         },
         "youtube_shorts": {
           "publish_at_ny": "2027-01-01T09:30:00-05:00",
           "wib_label": "Jumat 1 Jan 21:30 WIB (1st Jumu'ah 2027 · V6.1)",
-          "status": "scheduled",
+          "status": "published",
           "uploaded_at_ny": "2026-12-20T15:34:40.955217-05:00",
           "publish_result": {
             "platform": "youtube_shorts",
@@ -1256,9 +1265,9 @@
             "title": "A short Friday du'a for your parents",
             "publishAt": "2027-01-01T14:30:00Z",
             "thumbnail_uploaded": true,
-            "first_comment_posted": false,
-            "pending_first_comment": true
-          }
+            "first_comment_posted": true
+          },
+          "published_at_ny": "2027-01-01T13:51:50.746447-05:00"
         }
       }
     },
